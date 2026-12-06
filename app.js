@@ -120,7 +120,7 @@
     try { localStorage.setItem('sm-motion-paused', String(userPaused)); } catch (_) { /* Optional preference. */ }
     applyMotionPreference();
     requestAnimationFrame(() => {
-      if (wasInside) window.scrollTo({top: sceneTop + (staticScene() ? 0 : sceneTravel * .98), behavior: 'instant'});
+      if (wasInside) window.scrollTo({top: sceneTop + (staticScene() ? -85 : sceneTravel * .98), behavior: 'instant'});
       else if (wasAfter) window.scrollTo({top: yBefore + scene.offsetHeight - heightBefore, behavior: 'instant'});
     });
   });
