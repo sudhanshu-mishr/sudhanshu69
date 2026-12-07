@@ -83,8 +83,6 @@
       // Readable progressively traced lines if the CDN is unavailable.
       paths.forEach((path,i)=>{
         const draw=clamp((ramp(p,.09,.8)-i*.06)/.85);
-        path.style.strokeDasharray='1';
-        path.style.strokeDashoffset='0';
         path.style.opacity=draw.toFixed(3);
       });
     }
