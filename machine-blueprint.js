@@ -498,7 +498,10 @@
       if(!paused)this.time+=Math.min(Math.max(now-this.lastClock,0),50)||16;
       this.lastClock=now;
       // At most ~30 FPS, and only when visible; scroll updates remain responsive.
-      if(this.dirty||moving||(!paused&&now-this.lastFrame>32)){
+      // The model is expensive to redraw. Limit the moving line-art to 30fps;
+      // on a stationary page render nothing after it reaches its target pose.
+      const due=now-this.lastFrame>=32;
+      if(due && (this.dirty||moving)){
         this.render();this.lastFrame=now;this.dirty=false;
       }
       if(moving||this.dirty)this.request();
