@@ -15,9 +15,12 @@
   <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="world.css">
   <link rel="stylesheet" href="story-v6.css">
+  <link rel="stylesheet" href="blueprint-restore.css">
   <script type="module" src="anime-story.js"></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="machine-loader.js" defer></script>
+  <script src="blueprint-controller.js" defer></script>
+  <script src="machine-blueprint.js" defer></script>
   <title>Sudhanshu Mishra — Engineering the Invisible</title>
 </head>
 <body>
@@ -129,6 +132,35 @@
         <span>SCROLL TO CHANGE THE SCENE &nbsp; ↓</span>
       </div>
       <div class="narrative-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- RESTORED ORIGINAL / A dedicated white architecture chapter after the Anime.js film. -->
+  <section id="architecture-study" class="exploded-chapter blueprint-restored" aria-labelledby="architecture-label" data-light-section>
+    <div class="exploded-sticky">
+      <div class="cad-tech-layer" aria-hidden="true"></div>
+      <div class="cad-grid" aria-hidden="true"></div>
+      <canvas id="cad-architectural" class="cad-canvas" role="img" tabindex="0" aria-label="Scroll-controlled technical exploded view of a conceptual AURA processor and mechanical assembly. Drag or use arrow keys to orbit."></canvas>
+      <div class="cad-header"><span>ENGINEERING DOCUMENT / 002</span><strong id="architecture-label">AURA / ARCHITECTURE STUDY</strong><span>CONCEPT BLUEPRINT / REV. 07</span></div>
+      <div class="cad-annotation" aria-hidden="true"><b>EXPLODED ASSEMBLY</b>ORTHOGRAPHIC STUDY<br>ILLUSTRATIVE GEOMETRY / NO TAPE-OUT</div>
+      <div class="cad-copy">
+        <div class="cad-kicker">THE ARCHITECTURE STUDY / 04</div>
+        <div class="cad-copy-grid" aria-live="off">
+          <div class="cad-phase active" data-cad-phase="0"><h2>First,<br>the <em>core.</em></h2><p>It begins with an idea made executable: a 32-bit RISC-V processor, built from the logic upward.</p><div class="step-status">RV32I / SINGLE-CYCLE FOUNDATION</div></div>
+          <div class="cad-phase" data-cad-phase="1"><h2>Every<br><em>connection</em><br>matters.</h2><p>Decode, registers, arithmetic, control. The mechanical layers separate to reveal the design's interconnected parts.</p><div class="step-status">MODULAR SYSTEMVERILOG / VERIFICATION</div></div>
+          <div class="cad-phase" data-cad-phase="2"><h2>From core<br>to <em>system.</em></h2><p>The future SoC: memory-mapped peripherals, UART, timers, an interconnect, and eventually more than a CPU.</p><div class="step-status">WISHBONE / PERIPHERALS — PLANNED</div></div>
+          <div class="cad-phase" data-cad-phase="3"><h2>Give logic<br>a <em>shape.</em></h2><p>Explore the path from RTL and synthesis through floorplanning, placement, routing and physical implementation.</p><div class="step-status">RTL → SYNTHESIS → PHYSICAL DESIGN / GOAL</div></div>
+        </div>
+      </div>
+      <div class="cad-stepper" role="group" aria-label="Explore four AURA architecture stages">
+        <button data-cad-jump="0" aria-label="Core stage" aria-pressed="true">01</button>
+        <button data-cad-jump="1" aria-label="Connections stage" aria-pressed="false">02</button>
+        <button data-cad-jump="2" aria-label="SoC stage" aria-pressed="false">03</button>
+        <button data-cad-jump="3" aria-label="Physical implementation stage" aria-pressed="false">04</button>
+      </div>
+      <div class="cad-legend">SCROLL TO EXPLORE FOUR ARCHITECTURAL LAYERS · DRAG TO ORBIT</div>
+      <div class="cad-side">CONCEPTUAL DESIGN VISUALIZATION<br>NOT MANUFACTURED HARDWARE</div>
+      <div class="cad-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
