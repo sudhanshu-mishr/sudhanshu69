@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sudhanshu69.vercel.app/sitemap.xml
