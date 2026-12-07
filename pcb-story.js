@@ -60,9 +60,10 @@ function render(p,force=false){
   pin.style.setProperty('--pcb-p',x.toFixed(4));
   pin.style.setProperty('--pcb-out',exit.toFixed(4));
   pin.style.setProperty('--pcb-paper',paper.toFixed(4));
+  pin.style.setProperty('--pcb-entry',(reduced.matches?0:1-ramp(x,0,.070)).toFixed(4));
   pin.style.setProperty('--pcb-a',(lerp(.40,1,reveal)*(1-exit)).toFixed(4));
   pin.style.setProperty('--pcb-board-scale',(lerp(.80,1.03,reveal)*(1-.055*ramp(x,.75,.92))).toFixed(4));
-  pin.style.setProperty('--pcb-board-x',lerp(56,-10,exploration).toFixed(2)+'px');
+  pin.style.setProperty('--pcb-board-x',lerp(35,-28,exploration).toFixed(2)+'px');
   pin.style.setProperty('--pcb-board-y',lerp(34,-15,exploration).toFixed(2)+'px');
   pin.style.setProperty('--pcb-rotate-x',lerp(11,2.8,exploration).toFixed(2)+'deg');
   pin.style.setProperty('--pcb-rotate-y',lerp(-9,2.5,exploration).toFixed(2)+'deg');
