@@ -23,6 +23,7 @@
     {name:'SOC / ROADMAP',state:'Planned',desc:'Memory · peripherals · interconnect'},
     {name:'EXPLODED / SYSTEM',state:'Study view',desc:'Individual functional layers'}
   ];
+  let lastFrameMs=0;
   let width=0,height=0,dpr=1, scale=40, yaw=-.53,pitch=.62, zoom=1,
     targetP=0,p=0,lastState=-1,hovered='',visible=false,drag=false,
     lastX=0,lastY=0,dirty=true,clock=0,frame=0;
@@ -60,7 +61,7 @@
     const add = k=>Math.round(clamp(((n>>k)&255)+delta,0,255));
     return 'rgb('+add(16)+','+add(8)+','+add(0)+')';
   }
-  const faces=[], lines=[], overlays=[],pins=[];
+  const faces=[], lines=[], overlays=[],sparks=[];
   function face(points,color,edge,alpha=1){
     let t=points.map(project); faces.push({t,color,edge,alpha,z:t.reduce((s,q)=>s+q.z,0)/t.length});
   }
@@ -104,7 +105,7 @@
     ctx.fillText(item.text,t.x,t.y);ctx.restore();
   }
   function buildGeometry(phase) {
-    faces.length=0;lines.length=0;overlays.length=0;pins.length=0;refs.length=0;
+    faces.length=0;lines.length=0;overlays.length=0;sparks.length=0;refs.length=0;
     const explode=smooth((p-.12)/.82);
     const lift=explode*2.7;
     const boardY=-1.47;
@@ -123,7 +124,7 @@
       const z=-2.04+i*.64;
       route([V(-3.65,boardY+.102,z),V(-2.3,boardY+.102,z),V(-1.8,boardY+.102,z*.7)],'#d8ba85',1.25,.63);
       route([V(3.65,boardY+.102,z),V(2.3,boardY+.102,z),V(1.8,boardY+.102,z*.7)],'#d8ba85',1.25,.63);
-      for(let end of [-3.64,3.64]) drawCircle(V(end,boardY+.11,z),2.1,'#ccab69',.8);
+      for(let end of [-3.64,3.64]) sparks.push({at:V(end,boardY+.11,z),r:2.1,color:'#ccab69',alpha:.8,blur:0});
     }
     // The actual RISC-V processor package: substrate, die, etched core.
     const subY=boardY+.28+lift*.36;
@@ -186,7 +187,7 @@
       for(let j=0;j<4;j++){
         const side=j%2?-1:1;
         const t=(traceProgress+j*.23)%1;
-        drawCircle(V(side*mix(1.9,3.4,t),boardY+.115,mix(-1.8,1.8,t)),2.1,'#ddfab1',.8,7);
+        sparks.push({at:V(side*mix(1.9,3.4,t),boardY+.115,mix(-1.8,1.8,t)),r:2.1,color:'#ddfab1',alpha:.8,blur:7});
       }
     }
     // World-space component hit areas, projected for pointer hover.
@@ -211,6 +212,7 @@
     const explode=buildGeometry(0);
     faces.sort((a,b)=>b.z-a.z); faces.forEach(drawPoly);
     for(let item of lines)drawRoute(item.points,item.color,item.widthPx,item.alpha,item.glow);
+    sparks.forEach(s=>drawCircle(s.at,s.r,s.color,s.alpha,s.blur));
     overlays.forEach(frameLabels);
     // Vertical spline measurement beside the exploded layers.
     if(explode>.13) {
@@ -249,15 +251,15 @@
     const start=parent.getBoundingClientRect().top+scrollY-topInset;
     targetP=clamp((scrollY-start)/travel);
   }
-  function tick() {
+  function tick(now=0) {
     frame=0;
     if(!visible)return;
     const next=disableAnimation()?1:mix(p,targetP,.13);
     const settling=Math.abs(next-p)>.0004;
     p=settling?next:targetP;
     if(!isPaused()) clock+=1/60;
-    if(dirty||settling||!isPaused()) {
-      draw();updateReadout();dirty=false;
+    if((dirty||settling||!isPaused()) && (dirty || now-lastFrameMs>=32)) {
+      draw();updateReadout();dirty=false;lastFrameMs=now;
     }
     if(settling||!isPaused())frame=requestAnimationFrame(tick);
   }
