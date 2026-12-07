@@ -248,3 +248,37 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{
 }
 html.motion-off .intro-photo img,html.motion-off .project-window{transform:none!important}
 html.motion-off .studio-menu[open]{animation:none}
+
+/* Final project edit: only verified, accessible case-study links are shown.
+   Three deliberately composed projects, not a padded four-card grid. */
+.project-list{row-gap:72px}
+.project-card:nth-child(2){margin-top:82px}
+.project-card:last-child{grid-column:1 / -1;margin-top:0!important}
+.project-card:last-child .project-window{height:clamp(440px,47vw,670px)}
+.project-card:last-child .roast-poster{left:12%;top:27%;font-size:clamp(105px,16vw,240px)}
+.project-card:last-child .roast-stamp{right:13%;top:18%;width:clamp(95px,10.5vw,170px)}
+.project-card:last-child .project-caption{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px}
+.project-card:last-child .project-caption p{max-width:470px}
+.project-window::before{content:"↗";position:absolute;z-index:9;right:20px;bottom:20px;
+  color:#1d3b26;font:500 30px/1 Manrope,sans-serif;
+  opacity:.72;pointer-events:none;transition:transform .42s var(--studio-ease),opacity .32s}
+.project-window:hover::before,.project-window:focus-visible::before{transform:translate3d(4px,-4px,0);opacity:1}
+.project-mind::before{color:#234d59}.project-roast::before{color:#63312e}
+body.studio-menu-open{overflow:hidden}
+@media(max-width:760px){
+ .project-list{row-gap:60px}
+ .project-card:nth-child(2){margin-top:0}
+ .project-card:last-child{grid-column:auto}
+ .project-card:last-child .project-window{height:420px}
+ .project-card:last-child .roast-poster{font-size:clamp(72px,17vw,125px);left:8%;top:31%}
+ .project-card:last-child .roast-stamp{top:17%;right:8%;width:96px}
+ .project-card:last-child .project-caption{grid-template-columns:1fr 1fr;gap:12px}
+ .studio-menu h2{letter-spacing:-.068em;margin:24px 0 26px}
+ .studio-menu-list a{min-height:46px}
+}
+@media(max-width:390px){
+ .project-card:last-child .project-caption{grid-template-columns:1fr}
+ .project-card:last-child .roast-poster{font-size:clamp(68px,18vw,100px)}
+ .project-card:last-child .roast-stamp{width:84px;font-size:8px}
+ .project-card:last-child .project-window{height:385px}
+}
