@@ -1,0 +1,173 @@
+/* STUDIO 08 / DRAWING BECOMES ARCHITECTURE
+   The white chapter uses a single scroll-scrubbed stage, not four abrupt cards.
+   Anime.js provides the scroll-linked master and progressive SVG line drawing.
+   A separate light canvas remains available when WebGL is unavailable.
+*/
+.architecture-film{
+  --portal-open:0;
+  --arch-model-a:1;
+  --arch-model-scale:1;
+  --arch-model-x:0px;
+  --arch-model-y:0px;
+  --arch-ink-a:0;
+  --arch-path-a:0;
+  --arch-focus:0;
+  --arch-exit:0;
+  --arch-rotate:0deg;
+}
+.architecture-film .exploded-sticky{
+  background:#eef1e9;
+  color:#182a20;
+  overflow:hidden;
+}
+.architecture-film .exploded-sticky:before{
+  background:radial-gradient(ellipse at 66% 48%,#ffffff 0%,#f5f6f0 38%,#e2e9de 100%);
+}
+.architecture-film .exploded-sticky:after{
+  background:linear-gradient(90deg,#eff2ec 0%,#eff2ecf4 18%,#eff2ec9c 37%,#eff2ec05 65%);
+  opacity:.8;
+}
+.architecture-film .cad-grid{opacity:.29;background-size:52px 52px}
+.architecture-film .cad-tech-layer{opacity:.22}
+.architecture-film .architecture-lightwell{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 74% 54%,#ffffffcb 0%,transparent 43%),
+    radial-gradient(ellipse at 78% 43%,#b7cbb341 0%,transparent 58%);
+  opacity:calc(.58 + var(--arch-focus)*.28);
+  transform:translate3d(calc(var(--arch-model-x)*-.08),0,0);
+}
+.architecture-film .architecture-iris{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  opacity:calc((1 - var(--portal-open))*.9);
+  background:
+    radial-gradient(ellipse at 68% 53%,transparent 0%,#f2f6f078 37%,#f1f4ed 75%),
+    linear-gradient(110deg,#f0f3ee,transparent 72%);
+  transform:scale(calc(.94 + var(--portal-open)*.07));
+  transform-origin:68% 53%;
+  will-change:opacity,transform;
+}
+.architecture-film .architecture-iris:before,
+.architecture-film .architecture-iris:after{
+  content:'';position:absolute;left:69%;top:51%;
+  width:min(48vw,680px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%) rotate(var(--arch-rotate));
+  border:1px solid #7797816b;
+}
+.architecture-film .architecture-iris:after{
+  width:min(33vw,450px);border-style:dashed;border-color:#97b8a09a;
+}
+.architecture-film .cad-canvas{
+  z-index:3;
+  opacity:var(--arch-model-a);
+  transform:translate3d(var(--arch-model-x),var(--arch-model-y),0) scale(var(--arch-model-scale));
+  transform-origin:62% 51%;
+  filter:none;
+  /* Diffuse technical ink without blurring the underlying geometry */
+  -webkit-mask-image:radial-gradient(ellipse 78% 76% at 56% 50%,#000 69%,#000d 87%,transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 76% at 56% 50%,#000 69%,#000d 87%,transparent 100%);
+  will-change:transform,opacity;
+}
+.architecture-film .architecture-paths{
+  position:absolute;inset:0;z-index:4;
+  width:100%;height:100%;pointer-events:none;
+  opacity:var(--arch-path-a);
+  mix-blend-mode:multiply;
+}
+.architecture-film .architecture-draw{
+  fill:none;stroke:#7c9b84;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round;
+}
+.architecture-film .architecture-orbit{
+  fill:none;stroke:#779688;stroke-width:.75;stroke-dasharray:2 11;
+  opacity:.42;
+  transform-origin:1070px 470px;
+  transform:rotate(var(--arch-rotate));
+}
+.architecture-film .architecture-guide{
+  display:flex;align-items:center;gap:14px;
+  position:absolute;z-index:4;pointer-events:none;
+  font:9px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:#7a8e80;
+  opacity:calc(var(--arch-path-a)*.75);
+}
+.architecture-film .architecture-guide i{display:block;width:42px;height:1px;background:currentColor;opacity:.55}
+.architecture-film .architecture-guide-left{left:clamp(40px,7vw,140px);bottom:165px}
+.architecture-film .architecture-guide-right{right:clamp(40px,7vw,140px);top:208px}
+.architecture-film .cad-copy{
+  z-index:7;max-width:445px;
+  transform:translate3d(0,calc(-43% + var(--copy-parallax,0px)),0);
+}
+.architecture-film .cad-copy-grid{isolation:isolate;min-height:350px}
+.architecture-film .cad-phase{
+  opacity:var(--phase-a,0)!important;
+  visibility:visible!important;
+  transform:translate3d(0,var(--phase-y,26px),0)!important;
+  pointer-events:none;
+  transition:none!important;
+  will-change:opacity,transform;
+}
+.architecture-film .cad-phase h2{font-weight:510;letter-spacing:-.088em}
+.architecture-film .cad-phase h2 em{color:#6d8c6e}
+.architecture-film .cad-phase p{color:#607266}
+.architecture-film .cad-phase .step-status{color:#607e66}
+.architecture-film .cad-stepper button{background:#edf2ecaa;border-color:#94a99a}
+.architecture-film .cad-stepper button[aria-pressed=true]{box-shadow:0 4px 16px #274d3624}
+.architecture-film .cad-progress{height:2px}
+.architecture-film .blueprint-outro{
+  opacity:var(--arch-exit);
+  background:radial-gradient(ellipse at 54% 52%,#21352b,#0d1713 76%);
+  transition:none!important;
+}
+.architecture-film .blueprint-outro .outro-copy{
+  transform:translate3d(0,calc((1 - var(--arch-exit))*45px),0);
+}
+.architecture-film .cad-header{
+  font-size:9px;letter-spacing:.095em;
+}
+.architecture-film .cad-annotation{top:166px}
+.architecture-film .cad-side{opacity:.8}
+@media(max-width:1100px){
+  .architecture-film .cad-copy-grid{min-height:345px}
+  .architecture-film .architecture-guide-right{right:34px}
+}
+@media(max-width:760px){
+  .architecture-film .exploded-sticky:after{
+    background:linear-gradient(180deg,#f0f3ed 0%,#f0f3edd0 26%,transparent 57%);
+    opacity:.95;
+  }
+  .architecture-film .architecture-lightwell{
+    background:radial-gradient(ellipse at 62% 65%,#fffef8b5 0%,transparent 62%);
+  }
+  .architecture-film .cad-copy{
+    transform:translate3d(0,var(--copy-parallax,0px),0);
+    top:136px;max-width:calc(100% - 40px);
+  }
+  .architecture-film .cad-copy-grid{min-height:220px}
+  .architecture-film .cad-canvas{
+    inset:43% 0 0 0;width:100%;height:54%;
+    transform-origin:53% 49%;
+    mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);
+  }
+  .architecture-film .architecture-paths{opacity:calc(var(--arch-path-a)*.66)}
+  .architecture-film .architecture-guide{display:none}
+  .architecture-film .architecture-iris:before{width:91vw;left:50%;top:63%}
+  .architecture-film .architecture-iris:after{width:62vw;left:50%;top:63%}
+  .architecture-film .cad-phase h2{font-size:clamp(40px,10.1vw,74px)}
+  .architecture-film .cad-phase p{margin-top:14px;line-height:1.55;font-size:11px;max-width:270px}
+  .architecture-film .cad-phase .step-status{margin-top:10px}
+  .architecture-film .cad-header{top:82px}
+}
+@media(max-width:390px){
+  .architecture-film .cad-copy{top:135px}
+  .architecture-film .cad-phase h2{font-size:clamp(38px,10vw,49px)}
+  .architecture-film .cad-copy-grid{min-height:230px}
+  .architecture-film .cad-canvas{inset:43% 0 0 0;height:54%}
+}
+@media(prefers-reduced-motion:reduce){
+  .architecture-film .cad-phase{opacity:0!important;visibility:hidden!important;transform:none!important;will-change:auto}
+  .architecture-film .cad-phase:last-child{opacity:1!important;visibility:visible!important}
+  .architecture-film .architecture-iris{display:none!important}
+  .architecture-film .architecture-paths{opacity:.44!important}
+  .architecture-film .cad-canvas{opacity:1!important;transform:none!important;will-change:auto}
+  .architecture-film .blueprint-outro{display:none!important}
+}
