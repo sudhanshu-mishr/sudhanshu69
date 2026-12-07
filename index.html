@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0d0e">
   <meta name="description" content="Sudhanshu Mishra — VLSI engineer in the making, exploring RISC-V architecture, AI systems, speech and creative software. An independent portfolio of work in progress.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sudhanshu Mishra — Sudhanshu Mishra — Engineering, Intelligence and Imagination">
+  <meta property="og:title" content="Sudhanshu Mishra — Engineering, Intelligence and Imagination">
   <meta property="og:description" content="A creative engineering portfolio: VLSI, RISC-V, artificial intelligence, experiments and things worth building.">
   <meta property="og:url" content="https://sudhanshu69.vercel.app/">
   <link rel="canonical" href="https://sudhanshu69.vercel.app/">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="world.css">
   <link rel="stylesheet" href="story-v6.css">
   <link rel="stylesheet" href="blueprint-restore.css">
+  <link rel="stylesheet" href="architectural-motion.css">
   <script type="module" src="anime-story.js"></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="machine-loader.js" defer></script>
@@ -136,10 +137,23 @@
   </section>
 
   <!-- RESTORED ORIGINAL / A dedicated white architecture chapter after the Anime.js film. -->
-  <section id="architecture-study" class="exploded-chapter blueprint-restored" aria-labelledby="architecture-label" data-light-section>
+  <section id="architecture-study" class="exploded-chapter blueprint-restored architecture-film" aria-labelledby="architecture-label" data-light-section>
     <div class="exploded-sticky">
       <div class="cad-tech-layer" aria-hidden="true"></div>
       <div class="cad-grid" aria-hidden="true"></div>
+      <div class="architecture-lightwell" aria-hidden="true"></div>
+      <div class="architecture-iris" aria-hidden="true"><div class="iris-inner"></div></div>
+      <svg class="architecture-paths" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="architecture-draw" d="M1440 150H1230L1150 235H890L760 365H620"/>
+        <path class="architecture-draw" d="M1440 725H1280L1180 625H1060L840 405"/>
+        <path class="architecture-draw" d="M900 900V755L1015 640H1300"/>
+        <path class="architecture-draw" d="M570 0V215L650 290H790"/>
+        <path class="architecture-draw" d="M1440 410H1210L1110 510H950"/>
+        <circle class="architecture-orbit" cx="1070" cy="470" r="265"/>
+        <circle class="architecture-orbit" cx="1070" cy="470" r="365"/>
+      </svg>
+      <div class="architecture-guide architecture-guide-left" aria-hidden="true"><span>01 / FORM</span><i></i><span>04 / ASSEMBLY</span></div>
+      <div class="architecture-guide architecture-guide-right" aria-hidden="true"><span>ORTHOGRAPHIC VIEW</span><i></i><span>SCROLL / Z-DEPTH</span></div>
       <canvas id="cad-architectural" class="cad-canvas" role="img" tabindex="0" aria-label="Scroll-controlled technical exploded view of a conceptual AURA processor and mechanical assembly. Drag or use arrow keys to orbit."></canvas>
       <div class="cad-header"><span>ENGINEERING DOCUMENT / 002</span><strong id="architecture-label">AURA / ARCHITECTURE STUDY</strong><span>CONCEPT BLUEPRINT / REV. 07</span></div>
       <div class="cad-annotation" aria-hidden="true"><b>EXPLODED ASSEMBLY</b>ORTHOGRAPHIC STUDY<br>ILLUSTRATIVE GEOMETRY / NO TAPE-OUT</div>
@@ -147,7 +161,7 @@
         <div class="cad-kicker">THE ARCHITECTURE STUDY / 04</div>
         <div class="cad-copy-grid" aria-live="off">
           <div class="cad-phase active" data-cad-phase="0"><h2>First,<br>the <em>core.</em></h2><p>It begins with an idea made executable: a 32-bit RISC-V processor, built from the logic upward.</p><div class="step-status">RV32I / SINGLE-CYCLE FOUNDATION</div></div>
-          <div class="cad-phase" data-cad-phase="1"><h2>Every<br><em>connection</em><br>matters.</h2><p>Decode, registers, arithmetic, control. The mechanical layers separate to reveal the design's interconnected parts.</p><div class="step-status">MODULAR SYSTEMVERILOG / VERIFICATION</div></div>
+          <div class="cad-phase" data-cad-phase="1"><h2>Every<br><em>connection</em><br>matters.</h2><p>Decode, registers, arithmetic, control. The mechanical layers separate to reveal the design's interconnected parts.</p><div class="step-status">SYSTEMVERILOG / MODULAR VERIFICATION</div></div>
           <div class="cad-phase" data-cad-phase="2"><h2>From core<br>to <em>system.</em></h2><p>The future SoC: memory-mapped peripherals, UART, timers, an interconnect, and eventually more than a CPU.</p><div class="step-status">WISHBONE / PERIPHERALS — PLANNED</div></div>
           <div class="cad-phase" data-cad-phase="3"><h2>Give logic<br>a <em>shape.</em></h2><p>Explore the path from RTL and synthesis through floorplanning, placement, routing and physical implementation.</p><div class="step-status">RTL → SYNTHESIS → PHYSICAL DESIGN / GOAL</div></div>
         </div>
