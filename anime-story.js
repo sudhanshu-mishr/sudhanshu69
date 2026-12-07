@@ -93,7 +93,7 @@ function render(p){
   const x=clamp(reduced.matches?.87:p);
   baseState.p=x;
   baseState.active=x>.08&&x<.995;
-  const paper=ramp(x,.54,.72);
+  const paper=ramp(x,.54,.72)*(1-ramp(x,.955,1));
   const ringIn=ramp(x,0,.105);
   const ringOut=1-ramp(x,.25,.37);
   const ringA=ringIn*ringOut;
@@ -115,6 +115,7 @@ function render(p){
   pin.style.setProperty('--ring-y',(ramp(x,.18,.38)*-22).toFixed(1)+'px');
   pin.style.setProperty('--hero-a',heroA.toFixed(4));
   pin.style.setProperty('--cad-a',cadA.toFixed(4));
+  pin.style.setProperty('--cad-zoom',lerp(1,.80,ramp(x,.67,.91)).toFixed(4));
   pin.style.setProperty('--trace-a',traces.toFixed(4));
   pin.style.setProperty('--story-progress',x.toFixed(4));
   pin.classList.toggle('paper-mode',paper>.68);
