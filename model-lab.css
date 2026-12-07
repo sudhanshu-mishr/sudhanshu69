@@ -1,0 +1,68 @@
+/* AURA / EXPLODED SYSTEM — original procedural model art direction.
+   Inspired by the pacing and technical linework of the supplied recording.
+   All geometry is drawn locally; no remote models, video, or dependencies. */
+.board-art{position:relative;min-height:0}
+.aura-model{display:none;position:relative;min-height:480px;height:min(65vh,590px);overflow:hidden;isolation:isolate;background:#e7e7df;border:1px solid #cacdc2;border-radius:15px;pointer-events:auto;box-shadow:inset 0 0 0 1px #ffffff55}
+.model-ready .aura-model{display:block}
+.model-ready .board-art>svg{display:none}
+.aura-model:before{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 58% 39%,transparent 15%,#dee0d65d 91%),linear-gradient(90deg,#f4f4ed22,transparent 50%)}
+.aura-model:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background-image:linear-gradient(#60795a0d 1px,transparent 1px),linear-gradient(90deg,#60795a0d 1px,transparent 1px);background-size:31px 31px;mask-image:linear-gradient(140deg,transparent,#0009 65%,#000)}
+.aura-model canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;position:relative;z-index:1}
+.aura-model canvas:active{cursor:grabbing}
+.aura-model canvas:focus-visible{outline:3px solid #738c63;outline-offset:-6px}
+.model-readout{position:absolute;z-index:4;pointer-events:none;left:22px;top:22px;color:#485448;font:9px/1.7 var(--mono);letter-spacing:.11em}
+.model-readout strong{display:block;font:600 15px/1.25 Manrope,Arial,sans-serif;letter-spacing:-.03em;color:#202922}
+.model-readout .live-dot{margin-right:7px;vertical-align:1px}
+.model-serial{position:absolute;right:18px;top:19px;z-index:3;pointer-events:none;font:8px var(--mono);letter-spacing:.06em;color:#646d5e}
+.model-serial span{display:block;text-align:right;padding-top:4px}
+.model-corner{position:absolute;z-index:3;width:24px;height:24px;opacity:.55;pointer-events:none}
+.model-corner.tl{top:10px;left:10px;border-left:1px solid #5b7152;border-top:1px solid #5b7152}
+.model-corner.tr{top:10px;right:10px;border-right:1px solid #5b7152;border-top:1px solid #5b7152}
+.model-corner.bl{bottom:10px;left:10px;border-left:1px solid #5b7152;border-bottom:1px solid #5b7152}
+.model-corner.br{bottom:10px;right:10px;border-right:1px solid #5b7152;border-bottom:1px solid #5b7152}
+.model-telemetry{position:absolute;z-index:4;right:18px;bottom:57px;width:188px;padding:14px 15px 12px;background:#242923eb;color:#edf2e8;border:1px solid #53614b69;border-radius:9px;box-shadow:0 8px 24px #1d2b2021;pointer-events:none;backdrop-filter:blur(10px)}
+.model-telemetry .mono{font-size:7px;color:#b3c4a6}
+.model-telemetry .model-stat{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.model-stat span{font:9px/1.3 var(--mono);color:#b0bcb0}
+.model-stat strong{font:12px/1.2 var(--mono);color:#e4f5bd}
+.model-bars{display:flex;gap:3px;margin:15px 0 2px}
+.model-bars i{height:4px;flex:1;background:#5b6b55;border-radius:1px;transition:background .3s}
+.model-bars i.on{background:#d1ec98}
+.model-legend{position:absolute;z-index:4;bottom:20px;left:22px;display:flex;align-items:center;gap:13px;color:#667263;font:8px/1.3 var(--mono);pointer-events:none;text-transform:uppercase}
+.model-legend i{display:inline-block;width:7px;height:7px;background:#adce76;border-radius:50%;box-shadow:0 0 0 3px #adce761e;margin-right:4px}
+.model-action{position:absolute;right:17px;bottom:15px;z-index:5;display:flex;gap:6px}
+.model-action button{border:1px solid #a8afa2;padding:7px 10px;border-radius:50px;font:8px var(--mono);letter-spacing:.03em;background:#f1f2e9b5;color:#313e33;backdrop-filter:blur(5px);transition:background .25s,border-color .25s}
+.model-action button:hover{background:#d4eba9;border-color:#738d59}
+.model-action button[aria-pressed=true]{background:#28362d;color:#d8ecc0;border-color:#28362d}
+.model-disclaimer{font-size:10px;line-height:1.6;color:#a6b09c;max-width:64ch;padding:14px 0 0}
+.model-reference-note{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:12px 0 0;font:9px/1.7 var(--mono);color:#a2b094;letter-spacing:.015em}
+.model-reference-note a{white-space:nowrap;border-bottom:1px solid #818d76;padding-bottom:2px}
+.model-reference-note a:hover{color:var(--lime);border-color:var(--lime)}
+/* A restrained optical layer in the hero: no animated gradient wallpaper. */
+.hero-chip{isolation:isolate}
+.hero-chip:after{content:"";position:absolute;inset:-18px;border:1px dashed #988c6a55;border-radius:50%;pointer-events:none;animation:modelHalo 22s linear infinite;z-index:-1}
+.hero-chip:before{content:"";position:absolute;inset:-27px;border-radius:50%;border:1px solid #b8b18d4d;pointer-events:none;animation:modelHalo 15s linear infinite reverse;z-index:-1}
+@keyframes modelHalo{to{transform:rotate(360deg)}}
+.model-ready .aura-project{position:relative}
+.model-ready .assembly-window{background:#eceee4}
+.model-ready .assembly-layout{grid-template-columns:29% 71%;gap:0}
+.model-ready .assembly-copy{padding-left:7px}
+.model-ready .assembly-toolbar{padding-bottom:12px}
+.model-ready .assembly-bottom{margin-top:12px}
+.model-ready .assembly-caption h4{font-size:clamp(29px,3.5vw,48px)}
+.model-ready .assembly-window .assembly-hint{letter-spacing:.08em}
+.model-ready .assembly-window .assembly-hint:after{content:" / drag to orbit";font-size:inherit}
+/* Speech's second model is an audio-field / radial spectrograph, not a fake microphone. */
+.sara-frequency{position:absolute;z-index:1;left:50%;top:46%;width:400px;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(55deg);border-radius:50%;pointer-events:none;opacity:.32;background:repeating-radial-gradient(circle at center,transparent 0 11px,#3a284d 12px 13px,transparent 14px 28px)}
+.sara-frequency:before,.sara-frequency:after{content:"";position:absolute;inset:4%;border:1px dashed #593b83;border-radius:50%;animation:modelHalo 22s linear infinite}
+.sara-frequency:after{inset:21%;border-width:2px;border-color:#665182;animation-duration:14s;animation-direction:reverse}
+.sara-art.is-in-view .sara-frequency{animation:freqDrift 7s ease-in-out infinite alternate}
+@keyframes freqDrift{to{transform:translate(-50%,-49%) rotateX(55deg) rotate(17deg)}}
+.project-art{transform-style:preserve-3d}
+@media(min-width:761px){.model-ready .board-art{margin-left:-2%;margin-right:-3%}.model-ready .assembly-layout{min-height:460px}.model-ready .assembly-window{padding:24px 28px 20px}.model-ready .assembly-scroll{height:265svh}.model-ready.motion-ready:not(.motion-paused) .assembly-scroll{height:265svh}}
+@media(max-height:700px) and (min-width:761px){.aura-model{height:min(58vh,450px);min-height:310px}.model-ready .assembly-layout{min-height:330px}.model-telemetry{bottom:48px}.model-ready .assembly-scroll{height:275svh}}
+@media(max-width:760px){.aura-model{min-height:310px;height:360px}.model-ready .assembly-layout{grid-template-columns:1fr}.model-ready .board-art{margin:0}.model-ready .assembly-copy{padding:8px 4px 12px}.model-readout{left:15px;top:14px;font-size:7px}.model-readout strong{font-size:12px}.model-serial{top:15px;right:13px;font-size:6px}.model-telemetry{right:10px;bottom:43px;width:135px;padding:10px}.model-telemetry .model-stat{margin-top:6px}.model-telemetry .model-stat strong{font-size:10px}.model-bars{margin-top:9px}.model-legend{left:13px;bottom:13px;font-size:6px}.model-action{right:10px;bottom:9px}.model-action button{font-size:7px;padding:7px}.model-reference-note{flex-direction:column;align-items:flex-start}.sara-frequency{width:350px}}
+@media(max-width:390px){.aura-model{height:300px;min-height:300px}.model-telemetry{width:128px;bottom:41px}.model-telemetry .mono{font-size:6px}.model-readout{font-size:6px}.model-readout strong{font-size:11px}.model-legend{display:none}}
+@media(max-height:550px){.model-ready .assembly-scroll{height:auto!important}.model-ready .assembly-sticky{position:relative;top:0}.aura-model{height:320px;min-height:260px}}
+html.motion-paused .hero-chip:before,html.motion-paused .hero-chip:after,html.motion-paused .sara-frequency,html.motion-paused .sara-frequency:before,html.motion-paused .sara-frequency:after,.sara-art:not(.is-in-view) .sara-frequency{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.hero-chip:before,.hero-chip:after,.sara-frequency,.sara-frequency:before,.sara-frequency:after{animation:none!important}.model-bars i{transition:none!important}}
