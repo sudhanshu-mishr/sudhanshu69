@@ -211,15 +211,14 @@ function globalScroll(){
   if(!animeInstalled||reduced.matches)render(reduced.matches?.87:nativeProgress());
   else updateTheme();
   // Rail is driven by the same progressive scene as the artwork.
-  const rail=$$('.nav-index i');
-  const markers=['#top','#architecture','#aura','#speech','#work','#research','#about','#life'];
+  const rail=Array.from(document.querySelectorAll('.nav-index i'));
+  const markers=['#top','#architecture','#architecture-study','#aura','#speech','#work','#research','#about','#life','#contact'];
   let index=0;
   markers.forEach((selector,i)=>{
     const el=$(selector);
     if(el&&el.getBoundingClientRect().top<=innerHeight*.38)index=i;
   });
-  const active=Math.min(rail.length-1,Math.round(index*(rail.length-1)/(markers.length-1)));
-  rail.forEach((node,i)=>node.classList.toggle('active',i===active));
+  rail.forEach((node,i)=>node.classList.toggle('active',i===index));
 }
 function globalRequest(){if(!rAF)rAF=requestAnimationFrame(globalScroll)}
 addEventListener('scroll',globalRequest,{passive:true});

@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d0e">
+  <meta name="theme-color" content="#f0eee6">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:site_name" content="Sudhanshu Mishra — Independent Engineering Studio">
+  <meta name="twitter:card" content="summary">
   <meta name="description" content="Sudhanshu Mishra — VLSI engineer in the making, exploring RISC-V architecture, AI systems, speech and creative software. An independent portfolio of work in progress.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sudhanshu Mishra — Engineering, Intelligence and Imagination">
@@ -17,11 +20,24 @@
   <link rel="stylesheet" href="story-v6.css">
   <link rel="stylesheet" href="blueprint-restore.css">
   <link rel="stylesheet" href="architectural-motion.css">
+  <link rel="stylesheet" href="studio-final.css">
   <script type="module" src="anime-story.js"></script>
+  <script src="studio-final.js" defer></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="machine-loader.js" defer></script>
   <script src="blueprint-controller.js" defer></script>
-  <title>Sudhanshu Mishra — Engineering the Invisible</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sudhanshu Mishra",
+    "url": "https://sudhanshu69.vercel.app/",
+    "description": "B.Tech VLSI student exploring RISC-V chip design, artificial intelligence, speech systems and creative software.",
+    "sameAs": ["https://github.com/sudhanshu-mishr"],
+    "knowsAbout": ["RISC-V", "VLSI", "SystemVerilog", "Machine learning", "Speech recognition", "Creative web development"]
+  }
+  </script>
+  <title>Sudhanshu Mishra — Creative Engineering, VLSI &amp; AI</title>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -31,9 +47,38 @@
 <nav class="navbar" aria-label="Main navigation">
   <a class="mark" href="#top" aria-label="Sudhanshu Mishra — Home">sudhanshu<i aria-hidden="true"></i></a>
   <div class="navlinks"><a href="#architecture">AURA</a><a href="#work">Selected work</a><a href="#research">Research</a><a href="#about">About</a></div>
-  <div class="navlast"><button class="motion-toggle" type="button" aria-label="Pause animations" aria-pressed="false">Motion on</button><a href="#contact" class="contact-link">LET'S TALK ↗</a></div>
+  <div class="navlast"><button class="motion-toggle" type="button" aria-label="Pause animations" aria-pressed="false">Motion on</button><a href="#contact" class="contact-link">LET'S TALK ↗</a><button class="mobile-menu-trigger" type="button" aria-haspopup="dialog" aria-controls="studio-menu" aria-expanded="false">MENU<span aria-hidden="true"><i></i><i></i></span></button></div>
 </nav>
-<div class="nav-index" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<nav class="nav-index" aria-label="Jump between portfolio chapters">
+  <a href="#top" aria-label="Opening" aria-current="location" data-nav-chapter="top"><i class="active" aria-hidden="true"></i><span>01 / Opening</span></a>
+  <a href="#architecture" aria-label="Motion study"  data-nav-chapter="architecture"><i  aria-hidden="true"></i><span>02 / Motion study</span></a>
+  <a href="#architecture-study" aria-label="CAD architecture"  data-nav-chapter="architecture-study"><i  aria-hidden="true"></i><span>03 / CAD architecture</span></a>
+  <a href="#aura" aria-label="AURA SoC"  data-nav-chapter="aura"><i  aria-hidden="true"></i><span>04 / AURA SoC</span></a>
+  <a href="#speech" aria-label="SARA.ai"  data-nav-chapter="speech"><i  aria-hidden="true"></i><span>05 / SARA.ai</span></a>
+  <a href="#work" aria-label="Selected work"  data-nav-chapter="work"><i  aria-hidden="true"></i><span>06 / Selected work</span></a>
+  <a href="#research" aria-label="Research"  data-nav-chapter="research"><i  aria-hidden="true"></i><span>07 / Research</span></a>
+  <a href="#about" aria-label="About"  data-nav-chapter="about"><i  aria-hidden="true"></i><span>08 / About</span></a>
+  <a href="#life" aria-label="Beyond engineering"  data-nav-chapter="life"><i  aria-hidden="true"></i><span>09 / Beyond engineering</span></a>
+  <a href="#contact" aria-label="Contact"  data-nav-chapter="contact"><i  aria-hidden="true"></i><span>10 / Contact</span></a>
+</nav>
+<dialog id="studio-menu" class="studio-menu" aria-labelledby="studio-menu-title">
+  <div class="studio-menu-inner">
+    <div class="studio-menu-top"><span>STUDIO DIRECTORY / 2026</span><button type="button" class="studio-menu-close" aria-label="Close navigation menu">CLOSE <span aria-hidden="true">×</span></button></div>
+    <h2 id="studio-menu-title">Find your<br><em>next chapter.</em></h2>
+    <nav class="studio-menu-list" aria-label="Portfolio sections">
+      <a href="#top"><span>01</span><strong>Opening</strong><span aria-hidden="true">↗</span></a>
+      <a href="#architecture"><span>02</span><strong>Motion study</strong><span aria-hidden="true">↗</span></a>
+      <a href="#aura"><span>03</span><strong>AURA SoC</strong><span aria-hidden="true">↗</span></a>
+      <a href="#speech"><span>04</span><strong>SARA.ai</strong><span aria-hidden="true">↗</span></a>
+      <a href="#work"><span>05</span><strong>Selected work</strong><span aria-hidden="true">↗</span></a>
+      <a href="#research"><span>06</span><strong>Research</strong><span aria-hidden="true">↗</span></a>
+      <a href="#about"><span>07</span><strong>About</strong><span aria-hidden="true">↗</span></a>
+      <a href="#life"><span>08</span><strong>Beyond engineering</strong><span aria-hidden="true">↗</span></a>
+      <a href="#contact"><span>09</span><strong>Contact</strong><span aria-hidden="true">↗</span></a>
+    </nav>
+    <p class="studio-menu-foot">SILICON / INTELLIGENCE / EXPERIMENTS / HUMAN CURIOSITY</p>
+  </div>
+</dialog>
 
 <main id="main">
   <!-- CHAPTER 00 / HUMAN BEFORE HARDWARE -->
@@ -128,7 +173,7 @@
       <div class="narrative-side" aria-hidden="true"><div class="narrative-side-line"></div><span>AN EXPLORATION OF STRUCTURE</span></div>
       <div class="narrative-bottom">
         <span>DESIGN STUDY / CONCEPTUAL VISUALIZATION</span>
-        <div class="narrative-steps" aria-label="Scroll chapter markers"><span class="lit"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="narrative-steps" aria-hidden="true"><span class="lit"></span><span></span><span></span><span></span><span></span><span></span></div>
         <span>SCROLL TO CHANGE THE SCENE &nbsp; ↓</span>
       </div>
       <div class="narrative-progress" aria-hidden="true"><i></i></div>
@@ -205,9 +250,20 @@
     </div>
   </section>
 
-  <section class="chapter-break" aria-label="Moving from silicon to intelligence" data-light-section>
-    <div class="track" aria-hidden="true"></div><div class="track" aria-hidden="true"></div><div class="track" aria-hidden="true"></div>
-    <h2 data-reveal>From silicon<br>to <em>intelligence.</em></h2><span>04 / BEYOND THE PROCESSOR</span>
+  <section class="chapter-break studio-interlude" aria-label="Moving from silicon to intelligence" data-dark-section>
+    <div class="interlude-grain" aria-hidden="true"></div>
+    <div class="interlude-halo" aria-hidden="true"></div>
+    <svg class="interlude-circuit" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 490H290L430 350H715L820 245H1440"/><path d="M0 685H415L555 545H835L1060 320H1440"/>
+      <path d="M0 285H250L430 465H720L900 645H1440"/><circle cx="720" cy="450" r="190"/><circle cx="720" cy="450" r="270"/>
+    </svg>
+    <div class="interlude-inner">
+      <p class="interlude-eyebrow"><span class="signal-dot"></span> 04 / THE NEXT FRONTIER</p>
+      <h2>From silicon<br>to <em>intelligence.</em></h2>
+      <p>From instructions to understanding. From something we build to something we can talk to.</p>
+      <a href="#speech" class="interlude-next">EXPLORE THE VOICE LAB <span aria-hidden="true">↗</span></a>
+    </div>
+    <span class="interlude-index">AN IDEA CHANGES FORM / KEEP SCROLLING</span>
   </section>
 
   <!-- ACT IV / Real AI practice in a visual system distinct from the hardware model. -->
@@ -248,13 +304,10 @@
             <span class="project-num">02 / HUMAN × MACHINE</span><div class="orbit-field" aria-hidden="true"></div><strong class="mind-title">MIND<br>GAP<span style="font-family:Georgia;font-weight:400">.</span></strong><span class="corner-type">HOW MUCH OF<br>OUR THINKING<br>DO WE OUTSOURCE?</span>
           </a><div class="project-caption"><div><small>COGNITION / RESEARCH COMPANION</small><h3>Mindgap</h3></div><p>An experimental interactive companion to questions about attention, memory and AI dependence.</p></div>
         </article>
-        <article class="project-card" data-reveal>
-          <a class="project-window project-book" href="https://github.com/sudhanshu-mishr/bookvoice" target="_blank" rel="noopener noreferrer" aria-label="View BookVoice repository"><span class="project-num">03 / SPEECH × STORY</span><div class="bookobject"><small>INDEPENDENT PROJECT / 003</small><h3>Stories<br>should<br><em>sound.</em></h3><small>BOOKVOICE</small></div><span class="bookdisc">▶</span></a>
-          <div class="project-caption"><div><small>GENERATIVE AUDIO / EARLY BUILD</small><h3>BookVoice</h3></div><p>An audiobook creation architecture exploring open TTS, private storage and automated audio workflows.</p></div>
-        </article>
+        
         <article class="project-card" data-reveal style="--delay:90ms">
-          <a class="project-window project-roast" href="https://github.com/sudhanshu-mishr/roastme" target="_blank" rel="noopener noreferrer" aria-label="View ROAST.ME repository"><span class="project-num">04 / CREATIVE ENGINEERING</span><strong class="roast-poster">TOO<br><em>HONEST?</em></strong><span class="roast-stamp">NO HARD<br>FEELINGS<br>JUST CODE</span></a>
-          <div class="project-caption"><div><small>INTERACTIVE WEB / EXPERIMENT</small><h3>ROAST.ME</h3></div><p>An irreverent browser experience built with rule-based comedy and optional on-device AI.</p></div>
+          <a class="project-window project-roast" href="https://github.com/sudhanshu-mishr/roastme" target="_blank" rel="noopener noreferrer" aria-label="View ROAST.ME repository"><span class="project-num">03 / CREATIVE ENGINEERING</span><strong class="roast-poster">TOO<br><em>HONEST?</em></strong><span class="roast-stamp">NO HARD<br>FEELINGS<br>JUST CODE</span></a>
+          <div class="project-caption"><div><small>INTERACTIVE WEB / EXPERIMENT</small><h3>ROAST.ME</h3></div><p>A browser-only personalized comedy experiment built with rule-based logic and no cloud AI inference.</p></div>
         </article>
       </div>
     </div>
@@ -301,6 +354,7 @@
     <div class="footer-top"><span>08 / THE NEXT EXPERIMENT</span><a href="#top">BACK TO THE TOP ↑</a></div>
     <h2 data-reveal>Let's make<br><em>something real.</em></h2>
     <a class="footer-link" href="https://github.com/sudhanshu-mishr" target="_blank" rel="noopener noreferrer"><span>Find me on GitHub. Start a conversation.</span><span aria-hidden="true">↗</span></a>
+    <div class="footer-actions"><button type="button" class="copy-site-link"><span>SHARE THIS PORTFOLIO</span><span aria-hidden="true">↗</span></button><span class="copy-site-feedback" role="status" aria-live="polite"></span></div>
     <div class="footer-bottom"><span>© 2026 SUDHANSHU MISHRA</span><span>FROM SILICON TO INTELLIGENCE.</span><a href="#top">DESIGNED TO KEEP MOVING ↑</a></div>
   </div>
 </footer>
