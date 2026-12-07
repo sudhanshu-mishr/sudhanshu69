@@ -15,7 +15,8 @@
   <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="low">
   <link rel="stylesheet" href="world.css">
   <script src="world.js" defer></script>
-  <script src="machine.js" defer></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script src="machine-loader.js" defer></script>
   <title>Sudhanshu Mishra — Engineering the Invisible</title>
 </head>
 <body>
@@ -36,9 +37,9 @@
     <div class="hero-sticky">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-bloom" aria-hidden="true"></div>
-      <canvas id="hero-machine" class="hero-canvas" aria-label="Animated technical visualization of an AURA processor system, with glowing circular hardware layers" role="img"></canvas>
+      <canvas id="hero-machine" class="hero-canvas" aria-label="Physically shaded conceptual AURA processor assembly with metallic housing and an illuminated instrument dial" role="img"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="hero-readout" aria-hidden="true">SYSTEM / ONLINE <b>AURA / RV32I</b><span class="readout-line"></span> CORE ARCHITECTURE<br> ENGINEERING STUDY 001<br> <span id="hero-clock">00:00:00</span></div>
+      <div class="hero-readout" aria-hidden="true">SYSTEM / ONLINE <b>AURA / RV32I</b><span class="readout-line"></span> CORE ARCHITECTURE<br> ENGINEERING STUDY / 001<br> <span id="hero-clock">00:00:00</span></div>
       <div class="hero-content shell">
         <div class="hero-overline"><i></i> SUDHANSHU MISHRA / AN INDEPENDENT PRACTICE</div>
         <h1 class="hero-title">Engineering<br><span class="second">the <em>invisible.</em></span></h1>
@@ -55,9 +56,9 @@
     <div class="exploded-sticky">
       <div class="cad-tech-layer" aria-hidden="true"></div>
       <div class="cad-grid" aria-hidden="true"></div>
-      <canvas id="cad-machine" class="cad-canvas" role="img" tabindex="0" aria-label="Scroll-controlled technical exploded view of a conceptual AURA processor and mechanical assembly. Drag or use arrow keys to orbit."></canvas>
+      <canvas id="cad-machine" class="cad-canvas" role="img" tabindex="0" aria-label="Scroll-controlled 3D exploded view of a conceptual AURA processor and mechanical assembly with metal housing, gears, controller and fasteners. Drag or use arrow keys to orbit."></canvas>
       <div class="cad-header"><span>ENGINEERING DOCUMENT / 001</span><strong id="architecture-label">AURA — SYSTEM EXPLORATION</strong><span>REV. 04 / CONCEPT MODEL</span></div>
-      <div class="cad-annotation" aria-hidden="true"><b>EXPLODED ASSEMBLY</b>ORTHOGRAPHIC STUDY<br>ILLUSTRATIVE GEOMETRY / NO TAPE-OUT</div>
+      <div class="cad-annotation" aria-hidden="true"><b>EXPLODED ASSEMBLY</b>MACHINED METAL / 3D STUDY<br>PROCEDURAL CONCEPT / NO TAPE-OUT</div>
       <div class="cad-copy">
         <div class="cad-kicker">02 / INSIDE THE MACHINE</div>
         <div class="cad-copy-grid" aria-live="off">
@@ -73,7 +74,7 @@
         <button data-cad-jump="2" aria-label="SoC stage" aria-pressed="false">03</button>
         <button data-cad-jump="3" aria-label="Physical implementation stage" aria-pressed="false">04</button>
       </div>
-      <div class="cad-legend">SCROLL TO SEPARATE THE LAYERS · DRAG TO ORBIT</div>
+      <div class="cad-legend">SCROLL TO DISASSEMBLE · DRAG TO ORBIT</div>
       <div class="cad-side">CONCEPTUAL DESIGN VISUALIZATION<br>NOT MANUFACTURED HARDWARE</div>
       <div class="cad-progress" aria-hidden="true"><i></i></div>
     </div>
