@@ -211,7 +211,7 @@ function globalScroll(){
   if(!animeInstalled||reduced.matches)render(reduced.matches?.87:nativeProgress());
   else updateTheme();
   // Rail is driven by the same progressive scene as the artwork.
-  const rail=$('.nav-index i');
+  const rail=Array.from(document.querySelectorAll('.nav-index i'));
   const markers=['#top','#architecture','#architecture-study','#aura','#speech','#work','#research','#about','#life','#contact'];
   let index=0;
   markers.forEach((selector,i)=>{
