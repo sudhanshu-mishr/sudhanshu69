@@ -282,3 +282,17 @@ body.studio-menu-open{overflow:hidden}
  .project-card:last-child .roast-stamp{width:84px;font-size:8px}
  .project-card:last-child .project-window{height:385px}
 }
+
+/* Accessibility is part of the finish. Small editorial labels need real
+   contrast, not just atmospheric color. Preserve the restrained palette. */
+.intro-topline,.intro-bottomline{color:#4c5b51}
+.intro-intro{color:#47634f}
+.intro-manifesto{color:#526052}
+.intro-photo figcaption{color:#394c3c}
+.projects-head h2 em{color:#547859}
+.projects-head p{color:#4d6051}
+.project-caption small{color:#465c4b}
+.project-caption p{color:#4c5e50}
+.studio-menu-top{color:#456047}
+.studio-menu-list a span:first-child{color:#466348}
+.studio-menu-foot{color:#435f46}
