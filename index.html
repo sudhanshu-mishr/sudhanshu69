@@ -6,15 +6,16 @@
   <meta name="theme-color" content="#0b0d0e">
   <meta name="description" content="Sudhanshu Mishra — VLSI engineer in the making, exploring RISC-V architecture, AI systems, speech and creative software. An independent portfolio of work in progress.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sudhanshu Mishra — Engineering the invisible">
-  <meta property="og:description" content="From a single instruction to systems of intelligence. Selected work, experimental technology and the human behind it.">
+  <meta property="og:title" content="Sudhanshu Mishra — Sudhanshu Mishra — Engineering, Intelligence and Imagination">
+  <meta property="og:description" content="A creative engineering portfolio: VLSI, RISC-V, artificial intelligence, experiments and things worth building.">
   <meta property="og:url" content="https://sudhanshu69.vercel.app/">
   <link rel="canonical" href="https://sudhanshu69.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/manrope-latin.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="low">
+  <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="world.css">
-  <script src="world.js" defer></script>
+  <link rel="stylesheet" href="story-v6.css">
+  <script type="module" src="anime-story.js"></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script src="machine-loader.js" defer></script>
   <title>Sudhanshu Mishra — Engineering the Invisible</title>
@@ -32,51 +33,102 @@
 <div class="nav-index" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <main id="main">
-  <!-- ACT I / A system in the dark. The first fold is the SoC, not an unrelated introductory card. -->
-  <header id="top" class="hero-chapter" data-dark-section>
-    <div class="hero-sticky">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-bloom" aria-hidden="true"></div>
-      <canvas id="hero-machine" class="hero-canvas" aria-label="Physically shaded conceptual AURA processor assembly with metallic housing and an illuminated instrument dial" role="img"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="hero-readout" aria-hidden="true">SYSTEM / ONLINE <b>AURA / RV32I</b><span class="readout-line"></span> CORE ARCHITECTURE<br> ENGINEERING STUDY / 001<br> <span id="hero-clock">00:00:00</span></div>
-      <div class="hero-content shell">
-        <div class="hero-overline"><i></i> SUDHANSHU MISHRA / AN INDEPENDENT PRACTICE</div>
-        <h1 class="hero-title">Engineering<br><span class="second">the <em>invisible.</em></span></h1>
-        <p class="hero-sub">Silicon. Intelligence. The space in between.<br>I turn questions into circuits, models and experiences.</p>
-        <a class="hero-action" href="#architecture"><span class="round-arrow" aria-hidden="true">↓</span> SCROLL INTO THE SYSTEM</a>
+  <!-- CHAPTER 00 / HUMAN BEFORE HARDWARE -->
+  <header id="top" class="studio-intro" data-light-section>
+    <div class="intro-grain" aria-hidden="true"></div>
+    <div class="intro-wrap shell">
+      <div class="intro-topline"><span><span class="signal-dot"></span> AVAILABLE TO BUILD · PORTFOLIO / 2026</span><span>INDEPENDENT CREATIVE PRACTICE</span></div>
+      <div class="intro-layout">
+        <div class="intro-message">
+          <p class="intro-intro">HI, I'M</p>
+          <h1 class="intro-name" id="intro-title"><span class="intro-name-line">Sudhanshu</span><span class="intro-name-line accent">Mishra<span class="period">.</span></span></h1>
+          <p class="intro-manifesto">A curious mind at the intersection of <strong>engineering, intelligence and imagination.</strong> Building things I haven't seen before.</p>
+          <div class="intro-links"><a class="intro-enter" href="#architecture">SCROLL INTO MY WORLD <span aria-hidden="true">↘</span></a><a class="intro-extra" href="#work">SELECTED WORK ↗</a></div>
+        </div>
+        <figure class="intro-photo">
+          <img src="assets/portrait.webp" alt="Sudhanshu Mishra in a monochrome studio portrait, wearing a dark jacket." width="1086" height="1448" fetchpriority="high" decoding="async">
+          <figcaption><span>FIG. 001 / SUDHANSHU MISHRA</span><span>PERSON, NOT PRODUCT.</span></figcaption>
+          <span class="photo-corner tl" aria-hidden="true"></span><span class="photo-corner tr" aria-hidden="true"></span><span class="photo-corner bl" aria-hidden="true"></span><span class="photo-corner br" aria-hidden="true"></span>
+        </figure>
       </div>
-      <div class="hero-bottom"><span>01 / THE MACHINE <strong>— AURA SoC</strong></span><span>SECOND-YEAR VLSI STUDENT<br>LEARNING BY BUILDING</span><span>THIS IS NOT JUST A LANDING PAGE.<br>IT'S A LOOK INSIDE THE WORK.</span></div>
+      <div class="intro-bottomline"><span>02 / B.TECH · VLSI ENGINEERING</span><span>LET CURIOSITY TAKE THE LEAD</span><span class="scroll-vertical">SCROLL TO BEGIN &nbsp; ↓</span></div>
     </div>
   </header>
-  <div class="transition-rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <!-- ACT II / The mechanical part. A pinned, reversible, 4-stage technical drawing. -->
-  <section id="architecture" class="exploded-chapter" aria-labelledby="architecture-label" data-light-section>
-    <div class="exploded-sticky">
-      <div class="cad-tech-layer" aria-hidden="true"></div>
-      <div class="cad-grid" aria-hidden="true"></div>
-      <canvas id="cad-machine" class="cad-canvas" role="img" tabindex="0" aria-label="Scroll-controlled 3D exploded view of a conceptual AURA processor and mechanical assembly with metal housing, gears, controller and fasteners. Drag or use arrow keys to orbit."></canvas>
-      <div class="cad-header"><span>ENGINEERING DOCUMENT / 001</span><strong id="architecture-label">AURA — SYSTEM EXPLORATION</strong><span>REV. 04 / CONCEPT MODEL</span></div>
-      <div class="cad-annotation" aria-hidden="true"><b>EXPLODED ASSEMBLY</b>MACHINED METAL / 3D STUDY<br>PROCEDURAL CONCEPT / NO TAPE-OUT</div>
-      <div class="cad-copy">
-        <div class="cad-kicker">02 / INSIDE THE MACHINE</div>
-        <div class="cad-copy-grid" aria-live="off">
-          <div class="cad-phase active" data-cad-phase="0"><h2>First,<br>the <em>core.</em></h2><p>It begins with an idea made executable: a 32-bit RISC-V processor, built from the logic upward.</p><div class="step-status">RV32I / SINGLE-CYCLE FOUNDATION</div></div>
-          <div class="cad-phase" data-cad-phase="1"><h2>Every<br><em>connection</em><br>matters.</h2><p>Decode, registers, arithmetic, control. The mechanical layers separate to reveal the design's interconnected parts.</p><div class="step-status">MODULAR SYSTEMVERILOG / VERIFICATION</div></div>
-          <div class="cad-phase" data-cad-phase="2"><h2>From core<br>to <em>system.</em></h2><p>The future SoC: memory-mapped peripherals, UART, timers, an interconnect, and eventually more than a CPU.</p><div class="step-status">WISHBONE / PERIPHERALS — PLANNED</div></div>
-          <div class="cad-phase" data-cad-phase="3"><h2>Give logic<br>a <em>shape.</em></h2><p>Explore the path from RTL and synthesis through floorplanning, placement, routing and physical implementation.</p><div class="step-status">YOSYS / OPENROAD / LIBRELANE — TARGET</div></div>
+  <!-- CHAPTER 01 / ONE PERSISTENT OBJECT, MANY STATES.
+       Anime.js ScrollObserver synchronises the storytelling to native scroll.
+       The ring gradually becomes a solid mechanism and then an exploded study. -->
+  <section id="architecture" class="narrative-scroll" data-dark-section aria-label="Immersive animated introduction to AURA, told through scroll">
+    <div class="narrative-pin">
+      <div class="narrative-ink" aria-hidden="true"></div>
+      <div class="narrative-paper" aria-hidden="true"></div>
+      <div class="narrative-grid" aria-hidden="true"></div>
+      <div class="scene-number" aria-hidden="true"><span class="signal-dot"></span> STUDIO / SYSTEM STUDIES 001</div>
+      <div class="scene-position" aria-hidden="true"><span id="scene-index">01</span> <span class="muted">/ 06</span></div>
+
+      <div class="scene-object" aria-hidden="true">
+        <div class="scope-aura"></div>
+        <div class="scope-device">
+          <svg class="scope-svg" viewBox="0 0 720 720" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="scope-backdrop"><stop offset="0" stop-color="#141c21"/><stop offset=".74" stop-color="#0e1318"/><stop offset="1" stop-color="#0c1115"/></radialGradient>
+              <linearGradient id="scope-wave" x1="200" y1="300" x2="540" y2="450"><stop stop-color="#ec4e62"/><stop offset="1" stop-color="#752637"/></linearGradient>
+              <filter id="scope-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <circle cx="360" cy="360" r="316" fill="url(#scope-backdrop)" stroke="#405057" stroke-width="2"/>
+            <circle cx="360" cy="360" r="327" stroke="#576766" stroke-opacity=".54" stroke-width="1.1"/>
+            <circle cx="360" cy="360" r="297" stroke="#70837c" stroke-opacity=".45" stroke-width="1"/>
+            <circle cx="360" cy="360" r="286" stroke="#4e6665" stroke-opacity=".45" stroke-width="1.5"/>
+            <circle cx="360" cy="360" r="260" stroke="#60797a" stroke-opacity=".43" stroke-width="2"/>
+            <g id="scope-ticks" stroke="#6f8f83"></g>
+            <g class="scope-arc-group" stroke-width="5" stroke-linecap="round" filter="url(#scope-glow)">
+              <circle cx="360" cy="360" r="315" stroke="#42f0c6" stroke-dasharray="154 1826" transform="rotate(-90 360 360)"/>
+              <circle cx="360" cy="360" r="315" stroke="#f8d65a" stroke-dasharray="260 1720" stroke-dashoffset="-340" transform="rotate(-90 360 360)"/>
+              <circle cx="360" cy="360" r="315" stroke="#388bff" stroke-dasharray="180 1800" stroke-dashoffset="-780" transform="rotate(-90 360 360)"/>
+              <circle cx="360" cy="360" r="315" stroke="#5eeaae" stroke-dasharray="200 1780" stroke-dashoffset="-1180" transform="rotate(-90 360 360)"/>
+              <circle cx="360" cy="360" r="315" stroke="#dca966" stroke-dasharray="145 1835" stroke-dashoffset="-1590" transform="rotate(-90 360 360)"/>
+            </g>
+            <g class="scope-ringlines"><circle cx="360" cy="360" r="236" stroke="#2c3a42" stroke-width="18" stroke-dasharray="150 35 85 190"/><circle cx="360" cy="360" r="222" stroke="#547078" stroke-opacity=".53" stroke-width="1"/><circle cx="360" cy="360" r="186" stroke="#516269" stroke-opacity=".27" stroke-width="1"/></g>
+            <g id="scope-pixels" fill="#db5662"></g>
+            <path class="scope-draw" d="M145 360C198 360 231 322 277 322C330 322 354 405 415 405C471 405 493 350 574 350" stroke="url(#scope-wave)" stroke-width="2.3" stroke-linecap="round"/>
+            <path class="scope-draw" d="M205 421C265 421 280 290 350 290C420 290 432 445 520 445" stroke="#b03947" stroke-opacity=".55" stroke-width="1.1"/>
+            <path class="scope-draw" d="M360 141V194M360 525V579M141 360H192M528 360H579" stroke="#c2bcb5" stroke-opacity=".45" stroke-width=".9"/>
+          </svg>
+          <span class="scope-centerline"></span>
+          <span class="scope-id">ARCHIVE 001 / DESIGNING THE UNKNOWN</span>
         </div>
       </div>
-      <div class="cad-stepper" role="group" aria-label="Explore four AURA architecture stages">
-        <button data-cad-jump="0" aria-label="Core stage" aria-pressed="true">01</button>
-        <button data-cad-jump="1" aria-label="Connections stage" aria-pressed="false">02</button>
-        <button data-cad-jump="2" aria-label="SoC stage" aria-pressed="false">03</button>
-        <button data-cad-jump="3" aria-label="Physical implementation stage" aria-pressed="false">04</button>
+      <canvas id="hero-machine" class="narrative-machine machine-hero" role="img" aria-label="Progressive engineering visualization of a conceptual system as you scroll"></canvas>
+      <canvas id="cad-machine" class="narrative-machine machine-cad" tabindex="0" role="img" aria-label="3D conceptual system assembly showing an exploded processor housing, bearings, gears, controller and fasteners; use arrow keys or drag to orbit"></canvas>
+
+      <svg class="narrative-traces" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="technical-trace" d="M900 0V80L975 150H1115L1225 260H1440"/>
+        <path class="technical-trace" d="M1440 620H1250L1198 565H1085L920 400"/>
+        <path class="technical-trace" d="M600 0V105L750 225H990"/>
+        <path class="technical-trace" d="M820 900V750L900 670H1040L1140 570"/>
+        <path class="technical-trace" d="M1440 375H1300L1240 435H1100"/>
+        <path class="technical-trace" d="M715 900V782L660 728H580"/>
+      </svg>
+
+      <div class="narrative-info">
+        <div class="narrative-kicker" id="narrative-kicker">PART 01 / THE BEGINNING</div>
+        <div class="narrative-panels">
+          <article class="narrative-panel active" data-scene="0"><p class="narrative-small">AN IDEA IS ALWAYS THE START</p><h2>What if<br>we <em>built it?</em></h2><p class="narrative-desc">An idea starts as a sketch. Keep going, and it begins to move.</p></article>
+          <article class="narrative-panel" data-scene="1"><p class="narrative-small">01 / SIGNAL</p><h2>First,<br>a <em>spark.</em></h2><p class="narrative-desc">Shapes follow patterns. Patterns become signals. Signals become something you can understand.</p></article>
+          <article class="narrative-panel" data-scene="2"><p class="narrative-small">02 / STRUCTURE</p><h2>Watch it<br>take <em>shape.</em></h2><p class="narrative-desc">The drawing gains mass and light. Details you couldn't see before begin to appear.</p></article>
+          <article class="narrative-panel" data-scene="3"><p class="narrative-small">03 / FORM</p><h2>Not just<br>on the <em>surface.</em></h2><p class="narrative-desc">Think beyond the outside. Every connection matters, and every layer tells a different story.</p></article>
+          <article class="narrative-panel" data-scene="4"><p class="narrative-small">04 / ANATOMY</p><h2>Take it<br><em>apart.</em></h2><p class="narrative-desc">A scroll-controlled cutaway. Separate the housing, bearings and logic layer to explore the system.</p></article>
+          <article class="narrative-panel" data-scene="5"><p class="narrative-small">05 / AURA SOC / IN DEVELOPMENT</p><h2>Build it<br><em>for real.</em></h2><p class="narrative-desc">AURA-RV: my ongoing RISC-V engineering project, and the route from RTL toward a complete system.</p></article>
+        </div>
+        <div class="narrative-footnote" id="narrative-footnote">CONTINUOUS SCROLL / FOLLOW THE FORM</div>
       </div>
-      <div class="cad-legend">SCROLL TO DISASSEMBLE · DRAG TO ORBIT</div>
-      <div class="cad-side">CONCEPTUAL DESIGN VISUALIZATION<br>NOT MANUFACTURED HARDWARE</div>
-      <div class="cad-progress" aria-hidden="true"><i></i></div>
+      <div class="narrative-side" aria-hidden="true"><div class="narrative-side-line"></div><span>AN EXPLORATION OF STRUCTURE</span></div>
+      <div class="narrative-bottom">
+        <span>DESIGN STUDY / CONCEPTUAL VISUALIZATION</span>
+        <div class="narrative-steps" aria-label="Scroll chapter markers"><span class="lit"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <span>SCROLL TO CHANGE THE SCENE &nbsp; ↓</span>
+      </div>
+      <div class="narrative-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
