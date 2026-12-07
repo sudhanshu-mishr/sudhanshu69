@@ -93,7 +93,7 @@ function render(p){
   const x=clamp(reduced.matches?.87:p);
   baseState.p=x;
   baseState.active=x>.08&&x<.995;
-  const paper=ramp(x,.54,.72)*(1-ramp(x,.955,1));
+  const paper=ramp(x,.54,.72); // hold the white page and hand off seamlessly to the restored CAD chapter
   const ringIn=ramp(x,0,.105);
   const ringOut=1-ramp(x,.25,.37);
   const ringA=ringIn*ringOut;
