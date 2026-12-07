@@ -103,10 +103,10 @@ function render(p){
   const heroIn=ramp(x,.28,.36);
   const heroOut=1-ramp(x,.52,.635);
   const cadIn=ramp(x,.565,.68);
-  const cadOut=1-ramp(x,.955,.998);
+  const cadOut=1; // Keep the physical assembly visible until the next architectural film begins.
   const heroA=heroIn*heroOut;
   const cadA=cadIn*cadOut;
-  const traces=ramp(x,.63,.79)*(1-ramp(x,.965,1));
+  const traces=ramp(x,.63,.79); // Technical linework persists across the handoff.
   pin.style.setProperty('--paper-a',paper.toFixed(4));
   pin.style.setProperty('--ring-a',ringA.toFixed(4));
   pin.style.setProperty('--ring-scale',ringScale.toFixed(4));
@@ -120,7 +120,7 @@ function render(p){
   pin.style.setProperty('--story-progress',x.toFixed(4));
   pin.classList.toggle('paper-mode',paper>.68);
   const heroActive=x>.245&&x<.67;
-  const cadActive=x>.535&&x<.999;
+  const cadActive=x>.535; // No blank white frame at the chapter seam.
   // Hide unused 3D contexts outright, not just via opacity: this makes the
   // hardware-accelerated scenes lazy and prevents simultaneous GPU work.
   if(heroCanvas.style.display!==(heroActive?'block':'none')){
