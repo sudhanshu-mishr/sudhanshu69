@@ -275,14 +275,14 @@ async function initializeAnime(){
       .add('.intro-photo',{opacity:[0,1],y:[55,0],rotate:[-2,2],duration:1550},170)
       .add('.intro-manifesto',{opacity:[0,1],y:[25,0],duration:1100},300)
       .add('.intro-links',{opacity:[0,1],y:[18,0],duration:1100},420);
-    // The whole section has one synchronized onScroll master value. That
+    // Exact scroll-linked playback makes direction, velocity and reverse-scrubbing immediate.\n    // The whole section has one synchronized onScroll master value. That
     // drives the ring perspective, DOM storytelling, and both 3D scene states.
     const scrub={p:baseState.p};
     animeObserver=onScroll({
       target:story,
       enter:'top top',
       leave:'bottom bottom',
-      sync:.16,
+      sync:true,
       onUpdate:()=>{},
     });
     animeInstalled=true;
