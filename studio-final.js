@@ -181,14 +181,17 @@
     try{
       if(navigator.clipboard&&window.isSecureContext){
         await navigator.clipboard.writeText(url);success=true;
-      }else{
+      }
+    }catch(_){success=false}
+    if(!success){
+      try{
         const field=document.createElement('textarea');
         field.value=url;field.setAttribute('readonly','');
         field.style.position='fixed';field.style.left='-9999px';
         document.body.append(field);field.select();
         success=document.execCommand('copy');field.remove();
-      }
-    }catch(_){success=false}
+      }catch(_){success=false}
+    }
     shareFeedback.textContent=success?'LINK COPIED — THANK YOU':'COULD NOT COPY — OPEN THE SITE LINK ABOVE';
     if(success){
       shareButton.classList.add('was-copied');
