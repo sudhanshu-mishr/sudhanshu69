@@ -335,3 +335,26 @@
  .pcb-board-shell .hw-signal,.pcb-led,.pcb-board-shell .hw-led{animation:none!important}
  .pcb-board-shell .hw-signal{opacity:.24!important}
 }
+
+/* Precision framing: keep the complete original board within the film frame.
+   The smaller scale gives the circuits breathing room at laptop and mobile sizes. */
+.pcb-board-rotator{width:min(62vw,720px)}
+.pcb-entry-wash{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+  background:#f0eee6;opacity:var(--pcb-entry,0);
+}
+.pcb-scroll:not(.is-visible) .hw-signal,
+.pcb-scroll:not(.is-visible) .hw-led,
+.pcb-scroll:not(.is-visible) .pcb-led{animation-play-state:paused}
+@media(max-width:1100px) and (min-width:761px){
+  .pcb-board-rotator{width:min(73vw,705px)}
+}
+@media(max-width:760px){
+  .pcb-board-rotator{width:min(112vw,560px)}
+}
+@media(max-width:390px){
+  .pcb-board-rotator{width:min(112vw,500px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pcb-entry-wash{display:none!important}
+}
