@@ -80,7 +80,7 @@
     targetProgress(){
       const sc=window.blueprintState;
       if(sc){
-        const t=window.blueprintState?.progress ?? 0;
+        const t=window.blueprintState?.assembly ?? .98;
         this.target=clamp(t);
       }
     }
@@ -88,7 +88,7 @@
     resize(){
       const r=this.canvas.getBoundingClientRect();
       if(r.width<2||r.height<2)return;
-      this.W=r.width;this.H=r.height;this.dpr=Math.min(devicePixelRatio||1,1.6);
+      this.W=r.width;this.H=r.height;this.dpr=Math.min(1.65, Math.max(1.15, devicePixelRatio||1)); // Mild supersampling softens line-edge aliasing.
       const cw=Math.round(r.width*this.dpr),ch=Math.round(r.height*this.dpr);
       if(this.canvas.width!==cw||this.canvas.height!==ch){this.canvas.width=cw;this.canvas.height=ch;}
       this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
