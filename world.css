@@ -238,3 +238,11 @@ html.motion-off .voice-orbit,html.motion-off .voice-wave i,html.motion-off .orbi
  .hero-sticky,.exploded-sticky{position:relative!important;min-height:760px!important}
  .cad-phase:last-child{opacity:1;visibility:visible}
 }
+
+/* V5 / seamless film-to-CAD dissolve and CAD legibility */
+.hero-sticky:after{content:"";position:absolute;inset:0;background:#e8ebe6;opacity:var(--hero-dissolve,0);pointer-events:none;z-index:9}
+.cad-copy{width:30%;max-width:360px}
+.cad-phase p{max-width:280px}
+.exploded-sticky:after{background:linear-gradient(90deg,#e9ece6 0%,#e9ece6f7 20%,#e9ece6ba 33%,#e9ece633 52%,transparent 65%)}
+@media(max-width:1100px) and (min-width:761px){.cad-copy{width:32%}.cad-phase p{max-width:250px}}
+@media(max-width:760px){.cad-copy{width:82%;max-width:none}.cad-phase p{max-width:260px}.exploded-sticky:after{background:linear-gradient(180deg,#e8ece8 0%,#e8ece8c4 22%,transparent 47%)}}
