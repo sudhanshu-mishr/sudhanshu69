@@ -52,7 +52,8 @@
   function setTone(active){
     let light=active?.section?.hasAttribute('data-light-section')??true;
     if(active?.id==='architecture'){
-      light=(window.studioStoryboard?.p||0)>.62;
+      const p=window.studioStoryboard?.p||0;
+      light=p<.035||p>.957; // Editorial ivory at entry and technical paper on exit
     }
     if(interlude){
       const r=interlude.getBoundingClientRect();

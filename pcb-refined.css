@@ -1,0 +1,380 @@
+/* V10 / THE ORIGINAL CIRCUIT
+   Original AURA PCB SVG from the earliest portfolio, art-directed as the
+   second chapter. A single long scroll reveals the logic and lands on the
+   preserved white architecture chapter. No rotating 3D mechanism here. */
+.pcb-scroll{
+  --pcb-p:0;--pcb-paper:0;--pcb-out:0;--pcb-a:1;
+  --pcb-board-scale:.89;--pcb-board-x:70px;--pcb-board-y:45px;
+  --pcb-rotate-x:11deg;--pcb-rotate-y:-8deg;--pcb-rotate-z:-3deg;
+  --pcb-routes:.8;--pcb-bloom:0;
+  position:relative;
+  height:540svh;
+  min-height:3350px;
+  color:#edf3e9;
+  background:#081612;
+  isolation:isolate;
+}
+.pcb-sticky{
+  height:100svh;
+  min-height:640px;
+  width:100%;
+  top:0;
+  position:sticky;
+  background:#081612;
+  overflow:hidden;
+  isolation:isolate;
+}
+.pcb-dark-field,.pcb-grid,.pcb-ambient,.pcb-paper-transition{
+  position:absolute;inset:0;pointer-events:none;
+}
+.pcb-dark-field{
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 82% 50%,#214738 0%,#123126 35%,#0a1d19 62%,#071411 100%),
+    linear-gradient(140deg,#0a1711,#0b1f18);
+}
+.pcb-grid{
+  z-index:1;opacity:.54;
+  background-image:
+    linear-gradient(90deg,#b8d3b20b 1px,transparent 1px),
+    linear-gradient(#b8d3b20b 1px,transparent 1px);
+  background-size:62px 62px;
+  mask-image:radial-gradient(ellipse at 74% 55%,black,transparent 77%);
+}
+.pcb-ambient{
+  z-index:1;opacity:calc(.50 + var(--pcb-bloom)*.28);
+  background:
+    radial-gradient(ellipse at 71% 52%,#b9efb018,transparent 54%),
+    radial-gradient(ellipse at 96% 13%,#74c5b018,transparent 49%),
+    linear-gradient(120deg,#080e10aa 0%,transparent 62%);
+}
+.pcb-paper-transition{
+  z-index:7;
+  background:
+    radial-gradient(ellipse at 62% 53%,#f8faf3 0%,#edf1e9 58%,#e6ece5 100%);
+  opacity:var(--pcb-paper);
+  will-change:opacity;
+}
+.pcb-sticky:before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:linear-gradient(90deg,#071511da 0%,#0715117e 25%,transparent 64%);
+  opacity:calc(1 - var(--pcb-paper));
+}
+.pcb-topline,.pcb-bottomline{
+  position:absolute;z-index:12;left:clamp(38px,7vw,145px);right:clamp(38px,7vw,145px);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font:10px/1.5 var(--mono);letter-spacing:.115em;
+  color:#9ebba9;transition:color .35s;
+  opacity:calc(1 - var(--pcb-out));
+}
+.pcb-topline{
+  top:clamp(110px,15svh,170px);
+  padding-bottom:19px;
+  border-bottom:1px solid #7f9e8a3c;
+}
+.pcb-top-counter{font-size:10px}
+.pcb-top-counter b{font-weight:650;color:#d7f4cb}
+.pcb-led{display:inline-block;width:7px;height:7px;border-radius:50%;
+  margin-right:9px;background:#c7f8a7;box-shadow:0 0 13px #b4faad96;
+  animation:pcbLamp 2.8s ease-in-out infinite alternate;
+}
+.pcb-scene{
+  position:absolute;inset:0;z-index:6;
+  display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);
+  align-items:center;gap:0;
+  padding:clamp(100px,14svh,170px) clamp(38px,7vw,145px) 90px;
+  opacity:calc(1 - var(--pcb-out));
+  pointer-events:none;
+}
+.pcb-copy{
+  width:100%;max-width:590px;align-self:center;
+  transform:translate3d(0,calc(13px - var(--pcb-p)*20px),0);
+  position:relative;z-index:4;
+}
+.pcb-overline,.pcb-step{
+  font:10px/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#b5dfac;
+}
+.pcb-overline{margin-bottom:27px}
+.pcb-copy-stack{
+  display:grid;min-height:365px;align-items:center;
+}
+.pcb-panel{
+  grid-area:1/1;min-width:0;
+  opacity:var(--pcb-panel-a,0);transform:translate3d(0,var(--pcb-panel-y,30px),0);
+  visibility:visible;pointer-events:none;will-change:opacity,transform;
+}
+.pcb-panel.active{--pcb-panel-a:1;--pcb-panel-y:0px}
+.pcb-panel h2{
+  margin-top:24px;max-width:790px;
+  font-size:clamp(57px,6.6vw,111px);
+  font-weight:540;letter-spacing:-.084em;line-height:.97;
+}
+.pcb-panel h2 em{font:italic 400 1em/1 Georgia,serif;color:#c0eea5;letter-spacing:-.06em}
+.pcb-description{
+  margin-top:28px;
+  max-width:330px;
+  color:#bacfc1;
+  font-size:clamp(13px,1.13vw,17px);line-height:1.8;
+  letter-spacing:-.015em;
+}
+.pcb-copy-footer{
+  display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;
+  padding-top:17px;border-top:1px solid #8dad9350;
+  max-width:425px;
+}
+.pcb-spec{display:flex;flex-direction:column;gap:7px}
+.pcb-spec span{font:9px var(--mono);color:#a1bba8;letter-spacing:.08em}
+.pcb-spec strong{font:10px var(--mono);color:#d8f1d6;letter-spacing:.04em}
+.pcb-visual{
+  position:relative;width:100%;height:100%;
+  align-self:center;min-height:0;z-index:3;
+  display:grid;place-items:center;
+}
+.pcb-visual-well{
+  position:absolute;inset:8% -15%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 52% 50%,#3d76542c,#81cc8e06 49%,transparent 70%);
+  transform:scale(calc(.88 + var(--pcb-bloom)*.21));
+  opacity:.8;
+}
+.pcb-board-rotator{
+  position:relative;width:min(70vw,930px);max-width:none;
+  aspect-ratio:900/540;
+  z-index:2;
+  transform-origin:50% 50%;
+  transform:perspective(1500px)
+   translate3d(var(--pcb-board-x),var(--pcb-board-y),0)
+   rotateX(var(--pcb-rotate-x)) rotateY(var(--pcb-rotate-y)) rotateZ(var(--pcb-rotate-z))
+   scale(var(--pcb-board-scale));
+  opacity:var(--pcb-a);
+  will-change:transform,opacity;
+}
+.pcb-board-shadow{
+  position:absolute;inset:16% 8%;border-radius:15%;
+  transform:translate3d(12px,38px,-50px);
+  background:#000b07b4;filter:blur(57px);z-index:0;
+}
+.pcb-board-shell{
+  position:relative;z-index:1;width:100%;height:100%;
+  filter:drop-shadow(0 12px 2px #040d0759) drop-shadow(0 40px 35px #020c0a7e);
+}
+.pcb-board-shell img,.pcb-board-shell>svg{
+  width:100%;height:100%;display:block;object-fit:contain;
+  transform:translate3d(0,0,0);
+}
+.pcb-board-shell .hw-board{transform-origin:450px 270px}
+.pcb-board-shell .hw-component{opacity:.57;transition:opacity .4s,filter .4s}
+.pcb-board-shell .hw-component.hot{opacity:1;filter:drop-shadow(0 0 5px #a9e4a04c)}
+.pcb-board-shell .hw-trace{fill:none;stroke:#8cb994;stroke-width:2;stroke-linecap:round;opacity:.68}
+.pcb-board-shell .hw-signal{
+  opacity:.045;fill:none;stroke:#d9ff9e;stroke-width:3.5;
+  stroke-linecap:round;stroke-dasharray:10 160;
+  animation:pcbSignal 3.4s linear infinite;
+  transition:opacity .35s ease,stroke .35s ease;
+}
+.pcb-board-shell .hw-signal.hot{opacity:1}
+.pcb-scroll[data-pcb-mode="soc"] .hw-signal.hot{stroke:#8ae7cb}
+.pcb-scroll[data-pcb-mode="silicon"] .hw-signal.hot{stroke:#f3c47e}
+.pcb-board-shell .hw-led{opacity:.85;animation:pcbLamp 2.2s ease-in-out infinite alternate}
+.pcb-bracket{
+  position:absolute;z-index:3;width:22px;height:22px;opacity:.65;pointer-events:none;
+  border-color:#8aad96;
+}
+.pcb-bracket-a{top:17%;left:10%;border-left:1px solid;border-top:1px solid}
+.pcb-bracket-b{bottom:19%;right:7%;border-right:1px solid;border-bottom:1px solid}
+.pcb-crosshair{
+  position:absolute;z-index:2;left:52%;top:49%;width:11px;height:11px;
+  transform:translate(-50%,-50%);border:1px solid #b7d8ad94;border-radius:50%;
+  opacity:calc(.24 + var(--pcb-p)*.22);
+}
+.pcb-annotation{
+  position:absolute;z-index:3;color:#97b6a3;
+  font:9px var(--mono);letter-spacing:.12em;white-space:nowrap;
+}
+.pcb-annotation.top{top:12%;right:2%}
+.pcb-annotation.bottom{bottom:11%;left:13%}
+.pcb-right-rail{
+  position:absolute;z-index:11;right:clamp(21px,4vw,76px);top:49%;
+  display:flex;align-items:center;gap:13px;writing-mode:vertical-rl;
+  font:9px var(--mono);letter-spacing:.14em;color:#87a99a;
+  opacity:calc(1 - var(--pcb-out));
+}
+.pcb-right-rail i{width:1px;height:52px;background:currentColor}
+.pcb-bottomline{
+  bottom:42px;top:auto;padding-top:18px;
+  border-top:1px solid #8bad9a55;font-size:9px;
+}
+.pcb-chapter-dots{display:flex;gap:7px;align-items:center}
+.pcb-chapter-dots i{display:block;width:31px;height:3px;background:#76978575;transition:background .35s,width .35s}
+.pcb-chapter-dots i.lit{width:46px;background:#c6f1a6}
+.pcb-bottomline b{font-size:14px}
+.pcb-scroll-progress{position:absolute;bottom:0;left:0;right:0;z-index:13;height:3px;background:#adc9ad1f}
+.pcb-scroll-progress i{
+  display:block;width:100%;height:100%;transform:scaleX(var(--pcb-p));transform-origin:left;
+  background:linear-gradient(90deg,#8acaac,#ddf3a4);
+}
+@keyframes pcbSignal{to{stroke-dashoffset:-340}}
+@keyframes pcbLamp{to{opacity:.37}}
+/* Hold the warmed white final frame while the pinned design study enters,
+   without introducing a mechanical 3D model in the circuit chapter. */
+.pcb-sticky.paper-mode .pcb-dark-field{opacity:0}
+.pcb-sticky.paper-mode .pcb-topline,.pcb-sticky.paper-mode .pcb-bottomline{color:#355540}
+/* White architectural chapter: warm technical paper, charcoal drafting ink,
+   muted sage and champagne annotations instead of harsh grey-white edges. */
+.architecture-film .exploded-sticky{
+  background:#edf1ea;
+  color:#26372f;
+}
+.architecture-film .exploded-sticky:before{
+  background:radial-gradient(ellipse at 66% 50%,#fbfcf7 0%,#f0f3eb 43%,#e2e9df 100%);
+}
+.architecture-film .exploded-sticky:after{
+  background:linear-gradient(90deg,#edf1e9 0%,#edf1e9f4 18%,#edf1e98c 42%,transparent 73%);
+  opacity:.78;
+}
+.architecture-film .cad-grid{
+  opacity:.20;
+  background-size:51px 51px;
+  background-image:linear-gradient(#809b8522 1px,transparent 1px),linear-gradient(90deg,#809b8522 1px,transparent 1px);
+}
+.architecture-film .cad-tech-layer{opacity:.16}
+.architecture-film .cad-copy h2 em{color:#5d866c}
+.architecture-film .cad-kicker{color:#4c795d}
+.architecture-film .cad-copy p{color:#536c5a}
+.architecture-film .cad-header{color:#506856}
+.architecture-film .architecture-draw{stroke:#608d76;stroke-width:1.1;opacity:.65}
+.architecture-film .architecture-orbit{stroke:#7da392;opacity:.29}
+.architecture-film .architecture-iris:before,.architecture-film .architecture-iris:after{border-color:#91b09f75}
+.architecture-film .cad-stepper button[aria-pressed="true"]{background:#365e45;border-color:#365e45;color:#fbfff9}
+.architecture-film .cad-canvas{filter:contrast(1.09) saturate(.74)}
+.architecture-film .blueprint-outro{
+  background:radial-gradient(ellipse at 56% 50%,#264b37,#091a14 75%);
+}
+@media(max-width:1100px){
+ .pcb-scene{grid-template-columns:40% 60%;padding-left:5vw;padding-right:5vw}
+ .pcb-topline,.pcb-bottomline{left:5vw;right:5vw}
+ .pcb-board-rotator{width:min(80vw,870px)}
+ .pcb-panel h2{font-size:clamp(51px,6.1vw,88px)}
+}
+@media(max-width:760px){
+ .pcb-scroll{height:470svh;min-height:2800px}
+ .pcb-sticky{min-height:550px}
+ .pcb-topline{top:97px;left:21px;right:21px;padding-bottom:13px;font-size:8px}
+ .pcb-top-counter{font-size:8px}
+ .pcb-scene{
+   grid-template-columns:1fr;display:block;
+   padding:0;
+ }
+ .pcb-sticky:before{
+   background:linear-gradient(180deg,#071511ca 0%,#071511aa 23%,transparent 61%);
+ }
+ .pcb-copy{
+   position:absolute;left:21px;right:21px;top:clamp(150px,21svh,187px);
+   width:calc(100% - 42px);max-width:none;
+   transform:translate3d(0,calc(7px - var(--pcb-p)*9px),0);
+ }
+ .pcb-overline{font-size:8px;margin-bottom:11px;letter-spacing:.12em}
+ .pcb-copy-stack{min-height:207px}
+ .pcb-panel h2{font-size:clamp(46px,10.9vw,78px);line-height:.93;margin-top:10px}
+ .pcb-step{font-size:8px}
+ .pcb-description{font-size:11px;line-height:1.52;margin-top:14px;max-width:280px}
+ .pcb-copy-footer{margin-top:12px;padding-top:11px;gap:19px;max-width:320px}
+ .pcb-spec{gap:4px}
+ .pcb-spec span{font-size:7px}
+ .pcb-spec strong{font-size:8px}
+ .pcb-visual{
+   position:absolute;inset:43% -5% 2% -5%;height:55%;width:110%;
+ }
+ .pcb-visual-well{inset:5%}
+ .pcb-board-rotator{width:min(125vw,690px)}
+ .pcb-annotation{font-size:7px}
+ .pcb-annotation.top{right:7%;top:13%}
+ .pcb-annotation.bottom{left:9%;bottom:13%}
+ .pcb-bracket-a{top:18%;left:7%}
+ .pcb-bracket-b{bottom:18%;right:8%}
+ .pcb-right-rail{display:none}
+ .pcb-bottomline{left:21px;right:21px;bottom:24px;padding-top:12px;font-size:7px}
+ .pcb-bottomline>span:first-child{max-width:115px}
+ .pcb-bottomline>span:last-child{max-width:120px;text-align:right}
+ .pcb-chapter-dots{gap:4px}
+ .pcb-chapter-dots i{width:12px}
+ .pcb-chapter-dots i.lit{width:21px}
+ .architecture-film .exploded-sticky:after{
+   background:linear-gradient(180deg,#edf1e9 0%,#edf1e9e3 23%,transparent 59%);
+ }
+}
+@media(max-width:390px){
+ .pcb-topline{font-size:7px}
+ .pcb-copy{top:clamp(145px,20svh,173px)}
+ .pcb-panel h2{font-size:clamp(40px,10.6vw,54px)}
+ .pcb-copy-stack{min-height:208px}
+ .pcb-description{font-size:10.5px;max-width:257px}
+ .pcb-visual{inset:43% -7% 2% -7%;width:114%;height:54%}
+ .pcb-board-rotator{width:min(132vw,660px)}
+ .pcb-annotation{font-size:6.5px}
+ .pcb-spec strong{font-size:7px}
+}
+@media(max-height:650px) and (min-width:761px){
+ .pcb-scroll{min-height:3200px}
+ .pcb-topline{top:87px}
+ .pcb-scene{padding-top:95px;padding-bottom:50px}
+ .pcb-panel h2{font-size:clamp(48px,5.6vw,84px)}
+ .pcb-bottomline{bottom:19px}
+ .pcb-description{margin-top:15px}
+ .pcb-copy-footer{margin-top:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pcb-scroll{height:auto!important;min-height:0!important}
+ .pcb-sticky{position:relative!important;min-height:760px!important;height:auto!important}
+ .pcb-scene{position:relative;min-height:760px;opacity:1!important}
+ .pcb-copy{transform:none!important}
+ .pcb-board-rotator{transform:none!important;opacity:1!important}
+ .pcb-panel{display:none!important;opacity:0!important;transform:none!important}
+ .pcb-panel:first-child{display:block!important;opacity:1!important;visibility:visible!important}
+ .pcb-visual{opacity:1!important}
+ .pcb-paper-transition{opacity:0!important}
+ .pcb-board-shell .hw-signal,.pcb-led,.pcb-board-shell .hw-led{animation:none!important}
+ .pcb-board-shell .hw-signal{opacity:.24!important}
+}
+
+/* Precision framing: keep the complete original board within the film frame.
+   The smaller scale gives the circuits breathing room at laptop and mobile sizes. */
+.pcb-board-rotator{width:min(62vw,720px)}
+.pcb-entry-wash{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+  background:#f0eee6;opacity:var(--pcb-entry,0);
+}
+.pcb-scroll:not(.is-visible) .hw-signal,
+.pcb-scroll:not(.is-visible) .hw-led,
+.pcb-scroll:not(.is-visible) .pcb-led{animation-play-state:paused}
+@media(max-width:1100px) and (min-width:761px){
+  .pcb-board-rotator{width:min(73vw,705px)}
+}
+@media(max-width:760px){
+  .pcb-board-rotator{width:min(112vw,560px)}
+}
+@media(max-width:390px){
+  .pcb-board-rotator{width:min(112vw,500px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pcb-entry-wash{display:none!important}
+}
+
+/* Final visual polish — a centred mobile PCB and stronger drafting contrast. */
+.architecture-film .exploded-sticky:before{
+  background:radial-gradient(ellipse at 68% 50%,#f8faf4 0%,#edf2ea 44%,#dfe8dc 100%);
+}
+.architecture-film .cad-copy h2 em{color:#537962}
+.architecture-film .cad-copy p{color:#465f4d}
+.architecture-film .cad-canvas{filter:contrast(1.19) saturate(.83)}
+.architecture-film .architecture-draw{stroke:#587b66;opacity:.73}
+.architecture-film .architecture-orbit{stroke:#6f9581;opacity:.38}
+@media(max-width:760px){
+ .pcb-visual{inset:49% -5% 1% -5%;height:49%}
+ .pcb-board-rotator{width:min(96vw,460px)}
+ .pcb-annotation.top{top:2%}
+ .pcb-annotation.bottom{bottom:6%}
+}
+@media(max-width:390px){
+ .pcb-visual{inset:49% -7% 1% -7%;height:49%}
+ .pcb-board-rotator{width:min(96vw,460px)}
+}
