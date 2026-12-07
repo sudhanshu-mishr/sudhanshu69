@@ -431,16 +431,33 @@ export function start(T) {
     }
     request(){if(!this.visible||this.dead||this.raf)return;this.raf=requestAnimationFrame(t=>this.draw(t));}
   }
-  try{
-    const hero=new Studio('hero-machine',true);
-    const cad=new Studio('cad-machine',false);
-    stages.push(hero,cad);
-    // Mark the enhanced result only after both WebGL contexts, geometries and views initialize.
-    return stages;
-  } catch(e) {
-    for(const s of stages){
-      try{s.renderer?.dispose();s.reflections?.dispose();}catch(_){}
+  // Lazy build: never initialize two large PBR scenes on the first paint.
+  // Observe the canvases before creating a renderer; warm the second scene only as
+  // its chapter approaches. This keeps initial GPU memory and shader cost down.
+  const initialized=new Set();
+  const watch=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting||initialized.has(entry.target.id))continue;
+      const id=entry.target.id,hero=id==='hero-machine';
+      initialized.add(id);
+      try {
+        const stage=new Studio(id,hero);
+        stages.push(stage);
+      } catch(err) {
+        console.warn('Enhanced model setup failed; using the lightweight drawing.',err);
+        document.documentElement.classList.add('machine-fallback');
+        // A canvas cannot switch context types after obtaining WebGL.
+        // Replace it before activating the dependency-free 2D fallback.
+        for(const canvasId of ['hero-machine','cad-machine']){
+          const original=document.getElementById(canvasId);
+          if(original)original.replaceWith(original.cloneNode(false));
+        }
+        const script=document.createElement('script');
+        script.src='machine.js';script.defer=true;document.head.appendChild(script);
+        watch.disconnect();
+      }
     }
-    throw e;
-  }
+  },{rootMargin:'850px 0px 850px 0px'});
+  for(const id of ['hero-machine','cad-machine'])watch.observe(document.getElementById(id));
+  return stages;
 }
