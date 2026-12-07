@@ -358,3 +358,23 @@
 @media(prefers-reduced-motion:reduce){
   .pcb-entry-wash{display:none!important}
 }
+
+/* Final visual polish — a centred mobile PCB and stronger drafting contrast. */
+.architecture-film .exploded-sticky:before{
+  background:radial-gradient(ellipse at 68% 50%,#f8faf4 0%,#edf2ea 44%,#dfe8dc 100%);
+}
+.architecture-film .cad-copy h2 em{color:#537962}
+.architecture-film .cad-copy p{color:#465f4d}
+.architecture-film .cad-canvas{filter:contrast(1.19) saturate(.83)}
+.architecture-film .architecture-draw{stroke:#587b66;opacity:.73}
+.architecture-film .architecture-orbit{stroke:#6f9581;opacity:.38}
+@media(max-width:760px){
+ .pcb-visual{inset:49% -5% 1% -5%;height:49%}
+ .pcb-board-rotator{width:min(96vw,460px)}
+ .pcb-annotation.top{top:2%}
+ .pcb-annotation.bottom{bottom:6%}
+}
+@media(max-width:390px){
+ .pcb-visual{inset:49% -7% 1% -7%;height:49%}
+ .pcb-board-rotator{width:min(96vw,460px)}
+}
