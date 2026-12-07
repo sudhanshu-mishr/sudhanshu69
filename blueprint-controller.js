@@ -32,10 +32,10 @@
   function phaseWeight(x,i){
     // Exit fully before the next long headline becomes legible.
     // Overlapping full-size type looked jumbled, especially on phones.
-    if(i===0)return 1-ramp(x,.214,.251);
-    if(i===1)return ramp(x,.246,.290)*(1-ramp(x,.465,.503));
-    if(i===2)return ramp(x,.500,.548)*(1-ramp(x,.733,.771));
-    return ramp(x,.766,.811);
+    if(i===0)return 1-ramp(x,.224,.250);
+    if(i===1)return ramp(x,.246,.282)*(1-ramp(x,.501,.529));
+    if(i===2)return ramp(x,.525,.563)*(1-ramp(x,.751,.779));
+    return ramp(x,.775,.811);
   }
   function render(x,force=false){
     if(!Number.isFinite(x))return;
@@ -50,7 +50,7 @@
     const cameraY=lerp(-68,0,reveal)-ramp(p,.57,.88)*20;
     const cameraX=lerp(34,18,reveal)+ramp(p,.45,.86)*5;
     const modelScale=lerp(1.06,.91,reveal)*(1-.065*ramp(p,.49,.91));
-    const phase=p<.245?0:p<.505?1:p<.755?2:3;
+    const phase=p<.25?0:p<.526?1:p<.779?2:3;
     status.phase=phase;
     pin.style.setProperty('--blueprint-progress',p.toFixed(4));
     pin.style.setProperty('--portal-open',reveal.toFixed(4));
