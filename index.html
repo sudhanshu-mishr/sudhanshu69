@@ -13,7 +13,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-latin.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="model-lab.css">
   <script src="app.js" defer></script>
+  <script src="model-lab.js" defer></script>
   <title>Sudhanshu Mishra — Curiosity, wired in.</title>
 </head>
 <body>
@@ -65,7 +67,16 @@
                 </div>
                 <div class="assembly-nav" role="group" aria-label="Explore the AURA assembly"><button type="button" data-scene-step="0" aria-label="Show the processor core" aria-pressed="true"><span>01</span></button><button type="button" data-scene-step="1" aria-label="Show datapath connections" aria-pressed="false"><span>02</span></button><button type="button" data-scene-step="2" aria-label="Show the planned system" aria-pressed="false"><span>03</span></button></div>
               </div>
-              <div class="board-art" role="img" aria-label="Conceptual AURA development board. Scroll to assemble the core, memory connections, and planned I/O peripherals.">
+              <div class="aura-model" id="aura-3d" aria-label="Interactive, original conceptual 3D AURA RISC-V system. Drag to rotate the processor, use arrow keys when focused, or use the scroll-driven assembly." role="region">
+  <span class="model-corner tl" aria-hidden="true"></span><span class="model-corner tr" aria-hidden="true"></span><span class="model-corner bl" aria-hidden="true"></span><span class="model-corner br" aria-hidden="true"></span>
+  <canvas tabindex="0" role="img" aria-label="Interactive 3D conceptual RISC-V processor: circuit board, die, metal traces, memory and I/O layers. Drag or use arrow keys to rotate."></canvas>
+  <div class="model-readout" aria-live="off"><span class="mono"><i class="live-dot"></i> INTERACTIVE ENGINEERING MODEL</span><strong>CORE / RV32I</strong><span class="model-intro">A 32-bit processor from first principles</span></div>
+  <div class="model-serial" aria-hidden="true">SM / HARDWARE LAB<span>DESIGN STUDY · 01</span></div>
+  <div class="model-telemetry" aria-label="Model information"><div class="mono">AURA / SYSTEM VIEW</div><div class="model-stat"><span class="model-phase">Architecture</span><strong>RV32I</strong></div><div class="model-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="model-detail mono">32-bit · single-cycle datapath</div></div>
+  <div class="model-legend" aria-hidden="true"><span><i></i> Procedural geometry</span><span>Drag to orbit</span></div>
+  <div class="model-action" role="group" aria-label="Interactive model controls"><button type="button" class="model-reset">Reset camera ↺</button><button type="button" class="model-explode" aria-pressed="false">Explode ↗</button></div>
+</div>
+              <div class="board-art" role="img" aria-label="Vector fallback of the conceptual AURA development board.">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="boardTitle boardDesc">
 <title id="boardTitle">AURA, assembled one component at a time</title>
 <desc id="boardDesc">A conceptual lavender circuit board with an AURA RISC-V processor, memory, input and output, metallic pins, a resistor, capacitors and a red status light. An illustration of the planned system, not a fabricated circuit board.</desc>
@@ -247,7 +258,7 @@
     </article>
 
     <article class="sara-project shell" aria-labelledby="sara-title">
-      <div class="sara-art motion-scene stagger-group" aria-label="Illustration of Hindi and English speech flowing through SARA">
+      <div class="sara-art motion-scene stagger-group"><div class="sara-frequency" aria-hidden="true"></div> aria-label="Illustration of Hindi and English speech flowing through SARA">
         <span class="mono sara-art-label">Human language. All its in-betweens.</span>
         <div class="speech-bubble bubble-one pop"><span class="mono">You, naturally.</span><b>“Kal milte hain?”</b><i aria-hidden="true"></i></div>
         <div class="voice-device pop"><div class="voice-device-top"><span>sara<span class="device-dot">.</span></span><span class="mono">VOICE LAB</span></div><div class="waveform" aria-hidden="true"></div><div class="voice-device-bottom mono"><span>HINDI ↔ ENGLISH</span><span>STT + TTS</span></div></div>
