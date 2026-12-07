@@ -35,11 +35,11 @@
     radial-gradient(ellipse at 74% 54%,#ffffffcb 0%,transparent 43%),
     radial-gradient(ellipse at 78% 43%,#b7cbb341 0%,transparent 58%);
   opacity:calc(.58 + var(--arch-focus)*.28);
-  transform:translate3d(calc(var(--arch-model-x)*-.08),0,0);
+  transform:translate3d(0,0,0);
 }
 .architecture-film .architecture-iris{
   position:absolute;inset:0;z-index:4;pointer-events:none;
-  opacity:calc((1 - var(--portal-open))*.9);
+  opacity:var(--arch-iris-a,0.9);
   background:
     radial-gradient(ellipse at 68% 53%,transparent 0%,#f2f6f078 37%,#f1f4ed 75%),
     linear-gradient(110deg,#f0f3ee,transparent 72%);
