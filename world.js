@@ -82,6 +82,9 @@
     page.style.transform='scaleX('+clamp(y/length).toFixed(4)+')';
     state.hero=getProgress(hero,hero.querySelector('.hero-sticky'));
     state.cad=getProgress(exploded,pinned);
+    // Last 14% of the opening fades into the warm CAD canvas, not a hard cut.
+    hero.querySelector('.hero-sticky').style.setProperty('--hero-dissolve',
+      state.off?'0':ease(clamp((state.hero-.85)/.15)).toFixed(4));
     if(motionOff()){heroTitle.style.transform='none';heroTitle.style.opacity='1';}
     else{
       const h=ease(clamp(state.hero));
