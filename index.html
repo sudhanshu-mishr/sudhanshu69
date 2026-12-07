@@ -3,307 +3,205 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f1e9">
-  <meta name="description" content="Sudhanshu Mishra — VLSI student building at the intersection of silicon, AI and creative software. Explore AURA-RV, SARA.ai and an independent practice of making.">
-  <meta property="og:title" content="Sudhanshu Mishra — Curiosity, wired in.">
-  <meta property="og:description" content="Silicon. Intelligence. A little imagination. The work and experiments of a VLSI student and creative builder.">
+  <meta name="theme-color" content="#0b0d0e">
+  <meta name="description" content="Sudhanshu Mishra — VLSI engineer in the making, exploring RISC-V architecture, AI systems, speech and creative software. An independent portfolio of work in progress.">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Sudhanshu Mishra — Engineering the invisible">
+  <meta property="og:description" content="From a single instruction to systems of intelligence. Selected work, experimental technology and the human behind it.">
   <meta property="og:url" content="https://sudhanshu69.vercel.app/">
   <link rel="canonical" href="https://sudhanshu69.vercel.app/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/manrope-latin.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="model-lab.css">
-  <script src="app.js" defer></script>
-  <script src="model-lab.js" defer></script>
-  <title>Sudhanshu Mishra — Curiosity, wired in.</title>
+  <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="low">
+  <link rel="stylesheet" href="world.css">
+  <script src="world.js" defer></script>
+  <script src="machine.js" defer></script>
+  <title>Sudhanshu Mishra — Engineering the Invisible</title>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="reading-progress" aria-hidden="true"></div>
-<nav class="nav" aria-label="Main navigation">
-  <a href="#top" class="wordmark" aria-label="Sudhanshu Mishra, home">sm<span class="brand-signal" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-  <div class="nav-links"><a href="#work">Work</a><a href="#about">About</a><a href="#life">Off duty</a></div>
-  <div class="nav-actions"><button class="motion-control" type="button" aria-label="Pause animations" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 3v8M10 3v8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">Motion</span></button><a href="#contact" class="nav-contact">Say hello <span class="arrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="page-noise" aria-hidden="true"></div>
+
+<nav class="navbar" aria-label="Main navigation">
+  <a class="mark" href="#top" aria-label="Sudhanshu Mishra — Home">sudhanshu<i aria-hidden="true"></i></a>
+  <div class="navlinks"><a href="#architecture">AURA</a><a href="#work">Selected work</a><a href="#research">Research</a><a href="#about">About</a></div>
+  <div class="navlast"><button class="motion-toggle" type="button" aria-label="Pause animations" aria-pressed="false">Motion on</button><a href="#contact" class="contact-link">LET'S TALK ↗</a></div>
 </nav>
+<div class="nav-index" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
 <main id="main">
-  <header class="hero shell" id="top">
-    <div class="hero-meta mono"><span><i class="live-dot"></i> Sudhanshu Mishra</span><span>VLSI · AI · Creative development</span></div>
-    <div class="hero-title-wrap">
-      <h1><span class="line-mask"><span>Curiosity,</span></span><span class="line-mask second-line"><span>wired <em>in.</em></span></span></h1>
-      <div class="hero-chip" aria-hidden="true"><div class="hero-chip-pins"></div><div class="hero-chip-face"><small>BUILT TO EXPLORE</small><b>sm.</b><span>32 BIT / LIMITLESS IDEAS</span></div></div>
-      <svg class="hero-wire" viewBox="0 0 500 320" fill="none" aria-hidden="true"><path class="wire-shadow" d="M15 300H110Q150 300 150 260V110Q150 75 185 75H350Q395 75 395 30V5"/><path class="wire-line" pathLength="1" d="M15 300H110Q150 300 150 260V110Q150 75 185 75H350Q395 75 395 30V5"/><circle cx="15" cy="300" r="6" fill="#c68a57"/><circle cx="395" cy="5" r="6" fill="#c68a57"/></svg>
+  <!-- ACT I / A system in the dark. The first fold is the SoC, not an unrelated introductory card. -->
+  <header id="top" class="hero-chapter" data-dark-section>
+    <div class="hero-sticky">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-bloom" aria-hidden="true"></div>
+      <canvas id="hero-machine" class="hero-canvas" aria-label="Animated technical visualization of an AURA processor system, with glowing circular hardware layers" role="img"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-readout" aria-hidden="true">SYSTEM / ONLINE <b>AURA / RV32I</b><span class="readout-line"></span> CORE ARCHITECTURE<br> ENGINEERING STUDY 001<br> <span id="hero-clock">00:00:00</span></div>
+      <div class="hero-content shell">
+        <div class="hero-overline"><i></i> SUDHANSHU MISHRA / AN INDEPENDENT PRACTICE</div>
+        <h1 class="hero-title">Engineering<br><span class="second">the <em>invisible.</em></span></h1>
+        <p class="hero-sub">Silicon. Intelligence. The space in between.<br>I turn questions into circuits, models and experiences.</p>
+        <a class="hero-action" href="#architecture"><span class="round-arrow" aria-hidden="true">↓</span> SCROLL INTO THE SYSTEM</a>
+      </div>
+      <div class="hero-bottom"><span>01 / THE MACHINE <strong>— AURA SoC</strong></span><span>SECOND-YEAR VLSI STUDENT<br>LEARNING BY BUILDING</span><span>THIS IS NOT JUST A LANDING PAGE.<br>IT'S A LOOK INSIDE THE WORK.</span></div>
     </div>
-    <div class="hero-bottom">
-      <div class="hero-intro"><p>I build at the intersection of <strong>silicon,<br class="desktop-only"> intelligence & imagination.</strong></p><a class="round-link" href="#work"><span class="round-icon">↓</span><span>Take a look around<small>Selected work & experiments</small></span></a></div>
-      <div class="portrait-note"><span class="scribble">the human behind the hardware</span><svg viewBox="0 0 110 60" fill="none" aria-hidden="true"><path d="M2 4q78-4 79 43m-14-8 15 11 12-16" stroke="currentColor" stroke-width="1.5"/></svg></div>
-      <figure class="portrait-card"><span class="tape" aria-hidden="true"></span><img src="assets/portrait.webp" alt="Sudhanshu Mishra, monochrome studio portrait" width="1086" height="1448" fetchpriority="high"><figcaption><strong>Hi, I’m Sudhanshu.</strong><span>Second-year VLSI student / India</span></figcaption></figure>
-    </div>
-    <div class="hero-foot mono"><span>Learning by making. Always.</span><span>Scroll for the good stuff <span class="bounce-arrow" aria-hidden="true">↓</span></span></div>
   </header>
+  <div class="transition-rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <section class="manifesto shell" aria-labelledby="manifesto-title">
-    <div class="section-label reveal"><span class="mono">01 / The way I think</span><span class="small-cross" aria-hidden="true">+</span></div>
-    <h2 id="manifesto-title" class="manifesto-title reveal">Good things happen<br> when you <span class="sketch-underline">connect things.<svg viewBox="0 0 650 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 20Q300-1 645 13M40 27Q300 10 590 22"/></svg></span></h2>
-    <div class="discipline-row stagger-group"><div class="discipline pop"><span class="discipline-number mono">01</span><b>Silicon</b><span>Logic, RTL & architecture</span></div><span class="connector pop" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="discipline pop"><span class="discipline-number mono">02</span><b>Intelligence</b><span>Speech, models & compute</span></div><span class="connector pop" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="discipline pop"><span class="discipline-number mono">03</span><b>Experience</b><span>Interfaces made for people</span></div></div>
-  </section>
-
-  <section class="work-section" id="work" aria-labelledby="work-title">
-    <div class="shell work-heading"><div class="section-label reveal"><span class="mono">02 / Selected work</span><span class="mono">Ideas, under construction.</span></div><h2 class="section-title reveal" id="work-title">Small details.<br> <span class="dim">Big possibilities.</span></h2></div>
-
-    <article class="aura-project" id="aura-lab" aria-labelledby="aura-title">
-      <div class="shell aura-intro"><div class="reveal"><span class="project-index mono">01 — Hardware</span><h3 id="aura-title">AURA<span>SoC.</span></h3></div><div class="aura-intro-copy reveal"><span class="status"><i></i> In development</span><p>A processor from first principles.<br> A whole system on the horizon.</p><a class="text-link" href="https://aurarv.netlify.app/">Explore the project <span class="arrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
-      <div class="assembly-scroll" id="assembly-scroll">
-        <div class="assembly-sticky">
-          <div class="assembly-window shell">
-            <div class="assembly-toolbar mono"><span><i class="live-dot"></i> AURA-RV / The workbench</span><span class="assembly-hint">Scroll to put it together ↓</span></div>
-            <div class="assembly-layout">
-              <div class="assembly-copy">
-                <div class="assembly-counter mono"><span id="assembly-number">01</span> / 03</div>
-                <div class="assembly-captions">
-                  <div class="assembly-caption is-active" data-caption="0"><h4>Start with<br> the <em>core.</em></h4><p>RV32I. Thirty-two registers.<br> One instruction at a time.</p></div>
-                  <div class="assembly-caption" data-caption="1"><h4>Make the<br> <em>connections.</em></h4><p>Decode, execute, read and write.<br> Bring the datapath together.</p></div>
-                  <div class="assembly-caption" data-caption="2"><h4>Think<br> <em>in systems.</em></h4><p>Memory, a bus and peripherals.<br> The next chapter of AURA.</p></div>
-                </div>
-                <div class="assembly-nav" role="group" aria-label="Explore the AURA assembly"><button type="button" data-scene-step="0" aria-label="Show the processor core" aria-pressed="true"><span>01</span></button><button type="button" data-scene-step="1" aria-label="Show datapath connections" aria-pressed="false"><span>02</span></button><button type="button" data-scene-step="2" aria-label="Show the planned system" aria-pressed="false"><span>03</span></button></div>
-              </div>
-              <div class="aura-model" id="aura-3d" aria-label="Interactive, original conceptual 3D AURA RISC-V system. Drag to rotate the processor, use arrow keys when focused, or use the scroll-driven assembly." role="region">
-  <span class="model-corner tl" aria-hidden="true"></span><span class="model-corner tr" aria-hidden="true"></span><span class="model-corner bl" aria-hidden="true"></span><span class="model-corner br" aria-hidden="true"></span>
-  <canvas tabindex="0" role="img" aria-label="Interactive 3D conceptual RISC-V processor: circuit board, die, metal traces, memory and I/O layers. Drag or use arrow keys to rotate."></canvas>
-  <div class="model-readout" aria-live="off"><span class="mono"><i class="live-dot"></i> INTERACTIVE ENGINEERING MODEL</span><strong>CORE / RV32I</strong><span class="model-intro">A 32-bit processor from first principles</span></div>
-  <div class="model-serial" aria-hidden="true">SM / HARDWARE LAB<span>DESIGN STUDY · 01</span></div>
-  <div class="model-telemetry" aria-label="Model information"><div class="mono">AURA / SYSTEM VIEW</div><div class="model-stat"><span class="model-phase">Architecture</span><strong>RV32I</strong></div><div class="model-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="model-detail mono">32-bit · single-cycle datapath</div></div>
-  <div class="model-legend" aria-hidden="true"><span><i></i> Procedural geometry</span><span>Drag to orbit</span></div>
-  <div class="model-action" role="group" aria-label="Interactive model controls"><button type="button" class="model-reset">Reset camera ↺</button><button type="button" class="model-explode" aria-pressed="false">Explode ↗</button></div>
-</div>
-              <div class="board-art" role="img" aria-label="Vector fallback of the conceptual AURA development board.">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="boardTitle boardDesc">
-<title id="boardTitle">AURA, assembled one component at a time</title>
-<desc id="boardDesc">A conceptual lavender circuit board with an AURA RISC-V processor, memory, input and output, metallic pins, a resistor, capacitors and a red status light. An illustration of the planned system, not a fabricated circuit board.</desc>
-<defs>
- <linearGradient id="b-metal" x2="0" y2="1"><stop stop-color="#f3f2ec"/><stop offset=".35" stop-color="#bab9b3"/><stop offset=".53" stop-color="#f9f9f3"/><stop offset="1" stop-color="#a5a7a0"/></linearGradient>
- <linearGradient id="b-pin" x2="0" y2="1"><stop stop-color="#e8d8a0"/><stop offset=".4" stop-color="#bfa56a"/><stop offset=".7" stop-color="#f0deac"/><stop offset="1" stop-color="#ac9560"/></linearGradient>
- <filter id="b-shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="17" flood-color="#2a2038" flood-opacity=".13"/></filter>
- <filter id="b-smallshadow" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2a2038" flood-opacity=".18"/></filter>
- <pattern id="b-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#aaa0bb" opacity=".35"/></pattern>
- <g id="b-screw"><circle r="9" fill="#b8b1c3"/><circle r="6.5" fill="#e9e6eb" stroke="#a9a2b2"/><path d="m-3.6 3.6 7.2-7.2" stroke="#928a9d" stroke-width="1.5"/></g>
- <g id="b-via"><circle r="4.2" fill="#c7aa6e"/><circle r="1.8" fill="#7b6e8a"/></g>
- <rect id="b-hpin" width="23" height="8" rx="2" fill="url(#b-pin)" stroke="#ad975f" stroke-width=".6"/>
- <rect id="b-vpin" width="8" height="23" rx="2" fill="url(#b-pin)" stroke="#ad975f" stroke-width=".6"/>
-</defs>
-
-<!-- Sequence 1: the unpopulated board lands on the workbench. -->
-<g id="board-base" data-assemble="0" style="--i:0">
- <rect x="164" y="224" width="580" height="334" rx="34" fill="#857a97" filter="url(#b-shadow)"/>
- <rect x="164" y="212" width="580" height="334" rx="34" fill="#d4c8e6" stroke="#afa0c5" stroke-width="1.5"/>
- <rect x="176" y="224" width="556" height="310" rx="25" fill="url(#b-grid)" stroke="#ece5f5" stroke-width="1.3"/>
- <path d="M198 216h512" stroke="#f4eefb" stroke-width="3" stroke-linecap="round"/>
- <use href="#b-screw" x="193" y="241"/><use href="#b-screw" x="715" y="241"/><use href="#b-screw" x="193" y="518"/><use href="#b-screw" x="715" y="518"/>
- <text x="219" y="250" fill="#5f536e" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">AURA / 01</text>
- <text x="219" y="510" fill="#6d617b" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.5">CONCEPT BOARD</text>
- <text x="639" y="510" fill="#6d617b" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.5">REV. A</text>
- <g fill="none" stroke="#f3edf8" stroke-width="1.2">
-  <rect x="349" y="270" width="211" height="190" rx="11"/>
-  <path d="M354 279h-11v13m212-13h11v13M354 451h-11v-13m212 13h11v-13"/>
-  <rect x="608" y="323" width="80" height="103" rx="4"/>
-  <rect x="217" y="303" width="90" height="90" rx="4"/>
- </g>
-</g>
-
-<!-- Traces draw after the board lands. A separate short moving signal can follow each path. -->
-<g id="board-routes" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <g stroke="#a290b8" stroke-width="2" opacity=".52">
-  <path d="M306 326h22l25 25h23M306 343h16l23 24h31M306 361h12l23 24h35M306 379h9l21 22h40"/>
-  <path d="M536 326h27l25 25h29M536 343h20l25 25h36M536 361h13l23 25h45M536 379h8l24 24h49"/>
-  <path d="M412 440v37h-82l-32-32h-27M430 440v49H312l-32-32h-11M492 440v37h100l27-27h29M510 440v49h94l30-30h29"/>
-  <path d="M414 283v-21h-92l-21 21h-41M490 283v-21h70l25 25h60"/>
- </g>
- <g stroke="#87739d" stroke-width="2.7">
-  <path class="draw-trace" pathLength="1" d="M306 343h16l23 24h31"/>
-  <path class="draw-trace" pathLength="1" d="M536 343h20l25 25h36"/>
-  <path class="draw-trace" pathLength="1" d="M430 440v49H312l-32-32h-11"/>
-  <path class="draw-trace" pathLength="1" d="M510 440v49h94l30-30h29"/>
-  <path class="draw-trace" pathLength="1" d="M414 283v-21h-92l-21 21h-41"/>
-  <path class="draw-trace" pathLength="1" d="M490 283v-21h70l25 25h60"/>
- </g>
- <g stroke="#fff4ce" stroke-width="3" opacity=".95">
-  <path class="board-signal" pathLength="1" d="M306 343h16l23 24h31"/>
-  <path class="board-signal" pathLength="1" d="M536 343h20l25 25h36"/>
-  <path class="board-signal" pathLength="1" d="M510 440v49h94l30-30h29"/>
- </g>
-</g>
-<g id="board-vias" data-assemble="1" style="--i:1">
- <use href="#b-via" x="306" y="326"/><use href="#b-via" x="306" y="343"/><use href="#b-via" x="306" y="361"/><use href="#b-via" x="306" y="379"/>
- <use href="#b-via" x="617" y="351"/><use href="#b-via" x="617" y="368"/><use href="#b-via" x="617" y="386"/><use href="#b-via" x="617" y="403"/>
- <use href="#b-via" x="269" y="457"/><use href="#b-via" x="663" y="459"/><use href="#b-via" x="260" y="283"/><use href="#b-via" x="645" y="287"/>
-</g>
-
-<!-- Sequence 2: the CPU is a distinct, raised component. -->
-<g id="board-core" data-assemble="2" style="--i:2">
- <g>
-  <use href="#b-hpin" x="354" y="302"/><use href="#b-hpin" x="354" y="319"/><use href="#b-hpin" x="354" y="336"/><use href="#b-hpin" x="354" y="353"/><use href="#b-hpin" x="354" y="370"/><use href="#b-hpin" x="354" y="387"/><use href="#b-hpin" x="354" y="404"/><use href="#b-hpin" x="354" y="421"/>
-  <use href="#b-hpin" x="535" y="302"/><use href="#b-hpin" x="535" y="319"/><use href="#b-hpin" x="535" y="336"/><use href="#b-hpin" x="535" y="353"/><use href="#b-hpin" x="535" y="370"/><use href="#b-hpin" x="535" y="387"/><use href="#b-hpin" x="535" y="404"/><use href="#b-hpin" x="535" y="421"/>
-  <use href="#b-vpin" x="389" y="266"/><use href="#b-vpin" x="406" y="266"/><use href="#b-vpin" x="423" y="266"/><use href="#b-vpin" x="440" y="266"/><use href="#b-vpin" x="457" y="266"/><use href="#b-vpin" x="474" y="266"/><use href="#b-vpin" x="491" y="266"/><use href="#b-vpin" x="508" y="266"/>
-  <use href="#b-vpin" x="389" y="437"/><use href="#b-vpin" x="406" y="437"/><use href="#b-vpin" x="423" y="437"/><use href="#b-vpin" x="440" y="437"/><use href="#b-vpin" x="457" y="437"/><use href="#b-vpin" x="474" y="437"/><use href="#b-vpin" x="491" y="437"/><use href="#b-vpin" x="508" y="437"/>
- </g>
- <rect x="374" y="293" width="164" height="153" rx="11" fill="#171b1a" filter="url(#b-smallshadow)"/>
- <rect x="374" y="283" width="164" height="153" rx="11" fill="#343c37" stroke="#202822" stroke-width="1.4"/>
- <path d="M385 284h142q10 0 10 10" fill="none" stroke="#657166" stroke-width="2"/>
- <rect x="386" y="295" width="140" height="129" rx="6" fill="#2b322e" stroke="#4d584f"/>
- <circle cx="397" cy="306" r="3" fill="#a7b29d"/>
- <text x="456" y="355" text-anchor="middle" fill="#f3f0dd" font-family="Arial, sans-serif" font-weight="700" font-size="37" letter-spacing="-2">AURA</text>
- <text x="456" y="377" text-anchor="middle" fill="#bdc7af" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">RV32I CORE</text>
- <path d="M441 399h30m-25-5h20m-15 10h10" stroke="#7d8a77" stroke-width="1.3" stroke-linecap="round"/>
-</g>
-
-<!-- Sequence 3: memory and I/O settle into their sockets. -->
-<g id="board-memory" data-assemble="3" style="--i:3">
- <g stroke="#c6b27c" stroke-width="5" stroke-linecap="round"><path d="M613 344h77M613 357h77M613 370h77M613 383h77M613 396h77"/></g>
- <rect x="622" y="332" width="60" height="82" rx="4" fill="#454647" filter="url(#b-smallshadow)"/>
- <rect x="622" y="326" width="60" height="82" rx="4" fill="#282e2b" stroke="#53594f"/>
- <path d="M644 326a8 8 0 0 0 16 0" fill="#4a514a"/>
- <text x="652" y="369" text-anchor="middle" fill="#d9ded0" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1">MEMORY</text>
- <text x="652" y="385" text-anchor="middle" fill="#9fa896" font-family="ui-monospace, monospace" font-size="7">32-BIT</text>
-</g>
-<g id="board-io" data-assemble="3" style="--i:4">
- <g stroke="#c6b27c" stroke-width="5" stroke-linecap="round"><path d="M222 320h77M222 334h77M222 348h77M222 362h77M222 376h77"/></g>
- <rect x="230" y="311" width="61" height="77" rx="5" fill="#53544e" filter="url(#b-smallshadow)"/>
- <rect x="230" y="305" width="61" height="77" rx="5" fill="#343a35" stroke="#657060"/>
- <circle cx="240" cy="315" r="2.5" fill="#9ca78d"/>
- <text x="260" y="347" text-anchor="middle" fill="#e1e4d8" font-family="ui-monospace, monospace" font-size="17">I/O</text>
- <text x="260" y="366" text-anchor="middle" fill="#a7b49f" font-family="ui-monospace, monospace" font-size="7" letter-spacing=".8">INTERFACE</text>
-</g>
-<g id="board-usb" data-assemble="3" style="--i:5">
- <rect x="139" y="368" width="60" height="46" rx="6" fill="#808681" filter="url(#b-smallshadow)"/>
- <rect x="138" y="362" width="62" height="43" rx="7" fill="url(#b-metal)" stroke="#a2a6a0" stroke-width="1.5"/>
- <rect x="135" y="368" width="16" height="31" rx="5" fill="#747c75" stroke="#f5f5eb" stroke-width="2"/>
- <path d="M141 375v17" stroke="#303c33" stroke-width="5" stroke-linecap="round"/>
- <rect x="166" y="369" width="18" height="4" rx="1" fill="#7c847c"/><rect x="166" y="393" width="18" height="4" rx="1" fill="#7c847c"/>
-</g>
-
-<!-- Sequence 4: discrete components and clock. -->
-<g id="board-capacitors" data-assemble="4" style="--i:6">
- <g transform="translate(249 440)">
-  <path d="M-14 0v30c0 10 28 10 28 0V0" fill="#4e6961" stroke="#2f493f"/>
-  <path d="M7 1v31" stroke="#d3e0c9" stroke-width="5"/>
-  <ellipse rx="14" ry="7" fill="#d9dfd4" stroke="#939f91"/><path d="m-7-3 14 6m-14 0 14-6" stroke="#8c9688"/>
-  <path d="M-8 36v5m16-5v5" stroke="#c7b27c" stroke-width="3"/>
- </g>
- <g transform="translate(284 429) scale(.7)">
-  <path d="M-14 0v30c0 10 28 10 28 0V0" fill="#4e6961" stroke="#2f493f"/>
-  <path d="M7 1v31" stroke="#d3e0c9" stroke-width="5"/>
-  <ellipse rx="14" ry="7" fill="#d9dfd4" stroke="#939f91"/><path d="m-7-3 14 6m-14 0 14-6" stroke="#8c9688"/>
- </g>
-</g>
-<g id="board-resistor" data-assemble="4" style="--i:7">
- <path d="M578 456h85" stroke="#8a8790" stroke-width="4" stroke-linecap="round"/>
- <rect x="592" y="449" width="57" height="17" rx="8" fill="#9e895e" opacity=".3"/>
- <path d="M597 445h46l6 5v8l-6 5h-46l-6-5v-8z" fill="#e3c78e" stroke="#aa8e5b"/>
- <path d="M601 445v18" stroke="#79623e" stroke-width="5"/><path d="M611 445v18" stroke="#db6749" stroke-width="5"/><path d="M622 445v18" stroke="#7b859a" stroke-width="5"/><path d="M638 445v18" stroke="#aa8c44" stroke-width="3"/>
-</g>
-<g id="board-clock" data-assemble="4" style="--i:8">
- <path d="M575 248v14m40-14v14" stroke="#b6a478" stroke-width="4"/>
- <rect x="567" y="234" width="57" height="23" rx="10" fill="#929b91"/>
- <rect x="567" y="230" width="57" height="23" rx="10" fill="url(#b-metal)" stroke="#a1a79d"/>
- <text x="595.5" y="245" text-anchor="middle" fill="#747f72" font-family="ui-monospace, monospace" font-size="8">CLOCK</text>
-</g>
-
-<!-- Sequence 5: a pair of soft insulated jumper wires completes the loop. -->
-<g id="board-wires" fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path class="draw-trace wire-red" pathLength="1" d="M648 287v-78q0-25 25-25h41q24 0 24 24v232q0 40-40 40h-35v-24" stroke="#a3463d" stroke-width="10"/>
- <path class="draw-trace wire-red" pathLength="1" d="M648 287v-78q0-25 25-25h41q24 0 24 24v232q0 40-40 40h-35v-24" stroke="#e68c7a" stroke-width="6"/>
- <path class="draw-trace wire-green" pathLength="1" d="M689 281v-59q0-13-13-13h-9" stroke="#426d57" stroke-width="10"/>
- <path class="draw-trace wire-green" pathLength="1" d="M689 281v-59q0-13-13-13h-9" stroke="#9fc09b" stroke-width="6"/>
-</g>
-
-<!-- Sequence 6: the LED drops in and glows. -->
-<g id="board-led" data-assemble="5" style="--i:9">
- <g transform="translate(656 161)">
-  <path d="M-8 24v25m19-25v49" stroke="#acb2a7" stroke-width="3.5"/>
-  <path d="M-21 20V-4c0-26 42-26 42 0v24" fill="#da6c5d" stroke="#ac4d48" stroke-width="1.7"/>
-  <path d="M-15 17V-3c0-14 8-21 18-19" fill="none" stroke="#f9b6a0" stroke-width="5" stroke-linecap="round"/>
-  <path d="M-7 15V2m15 14V-3" stroke="#a74442" stroke-width="3" stroke-linecap="round"/>
-  <rect x="-25" y="18" width="50" height="9" rx="4.5" fill="#c85a53" stroke="#a64843"/>
-  <ellipse class="board-led-glow" cx="0" cy="-4" rx="32" ry="31" fill="#ff956e" opacity="0"/>
- </g>
- <g class="board-led-rays" stroke="#d97864" stroke-width="2" stroke-linecap="round" fill="none">
-  <path d="M656 115v-10M620 126l-8-8M692 126l8-8M611 159h-10M701 159h10"/>
- </g>
-</g>
-
-<!-- A small silkscreen rhythm and a grounded shadow keep the illustration dimensional. -->
-<g id="board-headers" data-assemble="4" style="--i:8">
- <rect x="342" y="504" width="205" height="20" rx="3" fill="#525849"/>
- <g fill="#dfc381" stroke="#a28c5b" stroke-width=".6">
-  <rect x="348" y="508" width="7" height="10" rx="1"/><rect x="362" y="508" width="7" height="10" rx="1"/><rect x="376" y="508" width="7" height="10" rx="1"/><rect x="390" y="508" width="7" height="10" rx="1"/><rect x="404" y="508" width="7" height="10" rx="1"/><rect x="418" y="508" width="7" height="10" rx="1"/><rect x="432" y="508" width="7" height="10" rx="1"/><rect x="446" y="508" width="7" height="10" rx="1"/><rect x="460" y="508" width="7" height="10" rx="1"/><rect x="474" y="508" width="7" height="10" rx="1"/><rect x="488" y="508" width="7" height="10" rx="1"/><rect x="502" y="508" width="7" height="10" rx="1"/><rect x="516" y="508" width="7" height="10" rx="1"/><rect x="530" y="508" width="7" height="10" rx="1"/>
- </g>
-</g>
-</svg>
-
-              </div>
-            </div>
-            <div class="assembly-bottom mono"><span>Architecture concept</span><span class="assembly-meter" aria-hidden="true"><i></i></span><span>RTL → System → Silicon</span></div>
-          </div>
+  <!-- ACT II / The mechanical part. A pinned, reversible, 4-stage technical drawing. -->
+  <section id="architecture" class="exploded-chapter" aria-labelledby="architecture-label" data-light-section>
+    <div class="exploded-sticky">
+      <div class="cad-tech-layer" aria-hidden="true"></div>
+      <div class="cad-grid" aria-hidden="true"></div>
+      <canvas id="cad-machine" class="cad-canvas" role="img" tabindex="0" aria-label="Scroll-controlled technical exploded view of a conceptual AURA processor and mechanical assembly. Drag or use arrow keys to orbit."></canvas>
+      <div class="cad-header"><span>ENGINEERING DOCUMENT / 001</span><strong id="architecture-label">AURA — SYSTEM EXPLORATION</strong><span>REV. 04 / CONCEPT MODEL</span></div>
+      <div class="cad-annotation" aria-hidden="true"><b>EXPLODED ASSEMBLY</b>ORTHOGRAPHIC STUDY<br>ILLUSTRATIVE GEOMETRY / NO TAPE-OUT</div>
+      <div class="cad-copy">
+        <div class="cad-kicker">02 / INSIDE THE MACHINE</div>
+        <div class="cad-copy-grid" aria-live="off">
+          <div class="cad-phase active" data-cad-phase="0"><h2>First,<br>the <em>core.</em></h2><p>It begins with an idea made executable: a 32-bit RISC-V processor, built from the logic upward.</p><div class="step-status">RV32I / SINGLE-CYCLE FOUNDATION</div></div>
+          <div class="cad-phase" data-cad-phase="1"><h2>Every<br><em>connection</em><br>matters.</h2><p>Decode, registers, arithmetic, control. The mechanical layers separate to reveal the design's interconnected parts.</p><div class="step-status">MODULAR SYSTEMVERILOG / VERIFICATION</div></div>
+          <div class="cad-phase" data-cad-phase="2"><h2>From core<br>to <em>system.</em></h2><p>The future SoC: memory-mapped peripherals, UART, timers, an interconnect, and eventually more than a CPU.</p><div class="step-status">WISHBONE / PERIPHERALS — PLANNED</div></div>
+          <div class="cad-phase" data-cad-phase="3"><h2>Give logic<br>a <em>shape.</em></h2><p>Explore the path from RTL and synthesis through floorplanning, placement, routing and physical implementation.</p><div class="step-status">YOSYS / OPENROAD / LIBRELANE — TARGET</div></div>
         </div>
       </div>
-      <div class="shell aura-details">
-        <div class="aura-overview reveal"><span class="mono eyebrow">Inside the project</span><h4>Understanding a computer.<br> By building its heart.</h4><p>AURA-RV is my modular, 32-bit RISC-V processor project in SystemVerilog. I’m working through execution, control logic and verification, then building toward a pipelined core and a connected SoC.</p><div class="aura-specs"><div><b>RV32I</b><span>Instruction set</span></div><div><b>32 × 32</b><span>Register file</span></div><div><b>5-stage</b><span>Pipeline roadmap</span></div></div><a class="text-link" href="https://github.com/sudhanshu-mishr/aurarv-1">Project documentation <span class="arrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-        <div class="aura-roadmap reveal"><div class="mono roadmap-heading">On the workbench</div>
-          <details open><summary><span class="roadmap-dot"></span><span>Execution & verification<small>Current focus</small></span><b>+</b></summary><p>Decode and immediate generation, hardwired control, load/store operations, branches and jumps. Directed assembly tests and self-checking testbenches, with Icarus Verilog and GTKWave.</p></details>
-          <details><summary><span class="roadmap-dot future"></span><span>Pipeline & SoC<small>Planned</small></span><b>+</b></summary><p>A five-stage IF/ID/EX/MEM/WB pipeline with hazard handling and forwarding. Then Wishbone interconnect, memory-mapped UART and timer peripherals, CSRs, interrupts and boot firmware.</p></details>
-          <details><summary><span class="roadmap-dot future"></span><span>RTL to physical layout<small>Exploration target</small></span><b>+</b></summary><p>Yosys synthesis and a LibreLane/OpenLane flow: floorplanning, placement, clock tree synthesis, routing, timing analysis and DRC/LVS toward GDSII.</p></details>
-          <p class="roadmap-note">An ongoing learning project. The illustration is a concept; system integration and physical implementation are roadmap milestones.</p>
-        </div>
+      <div class="cad-stepper" role="group" aria-label="Explore four AURA architecture stages">
+        <button data-cad-jump="0" aria-label="Core stage" aria-pressed="true">01</button>
+        <button data-cad-jump="1" aria-label="Connections stage" aria-pressed="false">02</button>
+        <button data-cad-jump="2" aria-label="SoC stage" aria-pressed="false">03</button>
+        <button data-cad-jump="3" aria-label="Physical implementation stage" aria-pressed="false">04</button>
       </div>
-    </article>
-
-    <article class="sara-project shell" aria-labelledby="sara-title">
-      <div class="sara-art motion-scene stagger-group"><div class="sara-frequency" aria-hidden="true"></div> aria-label="Illustration of Hindi and English speech flowing through SARA">
-        <span class="mono sara-art-label">Human language. All its in-betweens.</span>
-        <div class="speech-bubble bubble-one pop"><span class="mono">You, naturally.</span><b>“Kal milte hain?”</b><i aria-hidden="true"></i></div>
-        <div class="voice-device pop"><div class="voice-device-top"><span>sara<span class="device-dot">.</span></span><span class="mono">VOICE LAB</span></div><div class="waveform" aria-hidden="true"></div><div class="voice-device-bottom mono"><span>HINDI ↔ ENGLISH</span><span>STT + TTS</span></div></div>
-        <div class="speech-bubble bubble-two pop"><span class="mono">An idea worth exploring.</span><b>Language, without<br> the switch.</b></div>
-        <span class="sara-art-foot mono">Speech research / interface concept</span>
-      </div>
-      <div class="sara-copy reveal"><span class="project-index mono">02 — Speech intelligence</span><h3 id="sara-title">SARA.ai<span class="lavender-dot">●</span></h3><span class="status lavender"><i></i> Research prototype</span><p class="project-lead">For the way we<br> actually <em>talk.</em></p><p>Hindi and English rarely stay in separate boxes. I’m exploring speech-to-text and text-to-speech for natural Hinglish, with an independent, local-first research pipeline.</p><p class="small-copy">The first layer is in place: permission-based ingestion, audio normalization, segmentation, deduplication and dataset manifests. Model training and evaluation come next.</p><div class="tech-tags"><span>Python</span><span>FFmpeg</span><span>STT / TTS</span></div><a class="button light" href="https://github.com/sudhanshu-mishr/sara.ai">Inside SARA <span class="arrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-    </article>
-  </section>
-
-  <section class="projects-section shell" id="projects" aria-labelledby="projects-title">
-    <div class="section-label reveal"><span class="mono">03 / Software & experiments</span><span class="mono">A few other rabbit holes.</span></div>
-    <div class="section-heading reveal"><h2 class="section-title" id="projects-title">A mind that<br> <em>won’t sit still.</em></h2><p>Interfaces, local intelligence and experiments in how people use technology.</p></div>
-    <div class="project-filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">Everything <span>04</span></button><button type="button" data-filter="ai" aria-pressed="false">AI & speech</button><button type="button" data-filter="web" aria-pressed="false">Creative web</button><button type="button" data-filter="research" aria-pressed="false">Research</button></div><p class="sr-only" id="filter-status" aria-live="polite">Showing 4 projects.</p>
-    <div class="project-grid">
-      <article class="project-card reveal" data-categories="ai web"><a class="project-art xyndra-art" href="https://github.com/sudhanshu-mishr/xyndra" aria-label="Explore Xyndra on GitHub"><span class="poster-label mono">Xyndra / Personal AI</span><div class="x-chat x-chat-back"><span class="chat-avatar">Y</span><span>Make it sound<br> more like me.</span></div><div class="x-chat x-chat-front"><span class="chat-avatar">x</span><span>Same thought.<br> <strong>Your voice.</strong></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><span class="poster-foot mono">A little more you.</span><span class="art-arrow">↗</span></a><div class="project-caption"><div><span class="mono">01 / Personalized AI · MVP</span><h3>Xyndra</h3></div><p>A messaging copilot built around your writing style, local context and explicit approval.</p></div></article>
-      <article class="project-card reveal" data-categories="research web"><a class="project-art mindgap-art" href="https://github.com/sudhanshu-mishr/mindgap" aria-label="Explore Mindgap on GitHub"><span class="poster-label mono">Mindgap / An experiment</span><div class="mindgap-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>?</span></div><strong class="mindgap-word">Think<br> for yourself.</strong><span class="poster-foot mono">Attention is a practice.</span><span class="art-arrow">↗</span></a><div class="project-caption"><div><span class="mono">02 / Human–AI research · Prototype</span><h3>Mindgap</h3></div><p>A space to explore reasoning, attention and memory. The experimental companion to my research.</p></div></article>
-      <article class="project-card reveal" data-categories="ai"><div class="project-art bookvoice-art"><span class="poster-label mono">BookVoice / Audio architecture</span><div class="audio-book"><span class="book-spine"></span><span class="mono">BOOKVOICE</span><strong>Words,<br> <em>heard.</em></strong><div class="book-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="book-play" aria-hidden="true">▶</div><span class="poster-foot mono">From a page to a voice.</span></div><div class="project-caption"><div><span class="mono">03 / Speech & cloud · In development</span><h3>BookVoice</h3></div><p>Audiobook generation architecture with Next.js, Supabase, private storage and a planned TTS worker.</p></div></article>
-      <article class="project-card reveal" data-categories="ai web"><a class="project-art roast-art" href="https://github.com/sudhanshu-mishr/roastme" aria-label="Explore Roast.me on GitHub"><span class="poster-label mono">Roast.me / Creative coding</span><strong class="roast-word">too<br> <em>honest?</em></strong><span class="roast-stamp">HANDLE<br> WITH HUMOR</span><span class="poster-foot mono">Browser AI, with a personality.</span><span class="art-arrow">↗</span></a><div class="project-caption"><div><span class="mono">04 / Creative web · Web app</span><h3>Roast.me</h3></div><p>Playful web interactions, a classic roast engine and optional AI inference right in the browser.</p></div></article>
+      <div class="cad-legend">SCROLL TO SEPARATE THE LAYERS · DRAG TO ORBIT</div>
+      <div class="cad-side">CONCEPTUAL DESIGN VISUALIZATION<br>NOT MANUFACTURED HARDWARE</div>
+      <div class="cad-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
-  <section class="research-section" id="research" aria-labelledby="research-title"><div class="shell research-layout">
-    <div class="research-art reveal"><div class="research-underlay" aria-hidden="true"></div><div class="research-paper"><div class="paper-top mono"><span>Field notes / 001</span><span>Work in progress</span></div><h3>The<br> Outsourced<br> <em>Mind.</em></h3><svg class="thinking-drawing" viewBox="0 0 300 140" fill="none" aria-hidden="true"><path d="M32 95C3 4 187-9 181 69c-5 64-156 58-117 0 37-57 192-62 198 8 4 50-121 60-133 11-15-64 70-70 79-28 10 44-105 93-120 47" pathLength="1"/></svg><div class="paper-bottom mono"><span>Sudhanshu Mishra</span><span>Independent research</span></div></div><span class="paper-annotation scribble">a question, not an answer.</span></div>
-    <div class="research-copy reveal"><span class="mono eyebrow">04 / Research & writing</span><h2 id="research-title">When machines<br> think for us,<br> <em>what changes?</em></h2><p>The Outsourced Mind is my working research direction on generative AI reliance, short-form media, attention and intellectual autonomy.</p><p>I’m interested in the space between convenience and agency—and what it means to keep thinking for ourselves.</p><span class="status ink"><i></i> Working manuscript · Unpublished</span><details class="research-details"><summary>Open the research notes <span>+</span></summary><p>Questions include the relationship between AI reliance and independent reasoning, delayed recall, and sustained attention. Mindgap is an experimental companion for exploring these ideas. Study design and validation are future work.</p></details><a class="text-link" href="https://github.com/sudhanshu-mishr/mindgap">Explore the companion project <span class="arrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-  </div></section>
-
-  <section class="about-section shell" id="about" aria-labelledby="about-title">
-    <div class="section-label reveal"><span class="mono">05 / The person & the practice</span><span class="mono">Work in progress. In the best way.</span></div>
-    <div class="about-heading reveal"><h2 class="section-title" id="about-title">Engineer by study.<br> <em>Maker by instinct.</em></h2><p>I’m a second-year B.Tech VLSI student in India. I like following an idea all the way down: from what someone sees on a screen to the logic moving underneath it.</p></div>
-    <div class="skills-list stagger-group"><div class="skill-row pop"><span class="mono">01 / Hardware</span><p>Digital logic. SystemVerilog. RISC-V.<br> FPGA, verification & physical design.</p><span class="skill-icon" aria-hidden="true">⌘</span></div><div class="skill-row pop"><span class="mono">02 / Intelligence</span><p>Python. PyTorch. Speech.<br> Quantization & accelerator architecture.</p><span class="skill-icon" aria-hidden="true">✳</span></div><div class="skill-row pop"><span class="mono">03 / Software</span><p>TypeScript. React. Next.js.<br> Interfaces, APIs & full-stack systems.</p><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
-    <div class="next-heading reveal"><span class="mono eyebrow">On the horizon</span><h3>The next questions<br> I want to <em>build.</em></h3><p>Research directions and planned experiments.</p></div>
-    <div class="future-list reveal"><details><summary><span class="mono">01</span><span>Neural processing units</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b></summary><p>Explore an INT8 matrix engine, on-chip memory and a RISC-V-connected accelerator. Start with FPGA experiments and a practical software-to-hardware path.</p></details><details><summary><span class="mono">02</span><span>FPGA inference experiments</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b></summary><p>Implement fixed-point inference kernels and investigate the trade-offs between throughput, memory bandwidth, utilization and numerical accuracy.</p></details><details><summary><span class="mono">03</span><span>Voice beyond the screen</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></b></summary><p>Take the lessons from SARA toward local voice interaction with devices, with clear permissions and a closer connection between speech and hardware.</p></details></div>
+  <!-- ACT III / Underneath the art: documented engineering depth. -->
+  <section class="arch-section" id="aura" data-dark-section>
+    <div class="shell">
+      <div class="arch-kicker"><span>03 / AURA-RV & AURA SoC</span><span>OPEN ENGINEERING NOTEBOOK / IN PROGRESS</span></div>
+      <h2 class="arch-title" data-reveal>It's not magic.<br>It's <em>architecture.</em></h2>
+      <div class="arch-bottom-grid">
+        <div data-reveal>
+          <p class="arch-intro">AURA begins as a <strong>modular RV32I processor</strong> written in SystemVerilog. I'm building and studying the entire path: instruction execution, verification, and the tools that turn digital logic into physical geometry.</p>
+          <a class="arch-cta" href="https://aurarv.netlify.app/" target="_blank" rel="noopener noreferrer">EXPLORE THE AURA PROJECT <b>↗</b></a>
+        </div>
+        <div class="arch-info-list" data-reveal>
+          <div class="row"><span>ISA</span><b>RISC-V / RV32I</b></div><div class="row"><span>RTL</span><b>SystemVerilog</b></div><div class="row"><span>Simulation</span><b>Icarus Verilog / GTKWave</b></div><div class="row"><span>Physical design target</span><b>Yosys / OpenROAD / LibreLane</b></div><div class="row"><span>Status</span><b>Research & development</b></div>
+        </div>
+      </div>
+      <div class="arch-metrics" data-reveal>
+        <div class="metric"><b>32-bit</b><span>Target word size</span></div><div class="metric"><b>RV32I</b><span>Base integer instruction set</span></div><div class="metric"><b>5 stages</b><span>Pipelined roadmap (planned)</span></div><div class="metric"><b>RTL→GDS</b><span>Physical design ambition</span></div>
+      </div>
+      <div class="arch-roadmap">
+        <article data-reveal><small>01 / IMPLEMENTATION FOCUS</small><h3>CPU & control</h3><p>Program counter, instruction decode, immediate generation, register file and ALU. Memory, branches and jumps are active engineering targets.</p></article>
+        <article data-reveal style="--delay:85ms"><small>02 / VERIFICATION FOCUS</small><h3>Prove the behavior.</h3><p>Directed assembly cases, self-checking testbenches, functional assertions, waveform inspection and coverage goals.</p></article>
+        <article data-reveal style="--delay:170ms"><small>03 / ARCHITECTURE ROADMAP</small><h3>Think beyond one core.</h3><p>Pipeline hazards, forwarding, Wishbone bus, UART, timer and interrupt integration, then synthesis and physical exploration.</p></article>
+      </div>
+    </div>
   </section>
 
-  <section class="life-section" id="life" aria-labelledby="life-title"><div class="shell">
-    <div class="section-label reveal"><span class="mono">06 / Away from the workbench</span><span class="mono">Still making things.</span></div>
-    <div class="life-heading reveal"><h2 class="section-title" id="life-title">A few other<br> <em>frequencies.</em></h2><p>There’s a life around the work.<br> This is some of mine.</p></div>
-    <div class="life-grid stagger-group">
-      <article class="life-item pop"><div class="life-object vinyl-scene" aria-hidden="true"><div class="record-sleeve"><span>SIDE A</span><strong>FEEL<br> SOMETHING.</strong><small>UNFINISHED MELODIES / VOL. 01</small></div><div class="vinyl-record"><div class="vinyl-label">sm.<i></i></div></div></div><span class="mono">01 / On repeat</span><h3>Making music.</h3><p>Guitar, songwriting and finding a melody for a feeling I can’t quite explain.</p></article>
-      <article class="life-item pop"><div class="life-object running-scene" aria-hidden="true"><svg viewBox="0 0 350 245" fill="none"><path d="M30 192C28 111 132 195 124 109S238 7 291 62 272 205 204 178" pathLength="1" class="running-route"/><circle cx="30" cy="192" r="7" fill="#292a25"/><path d="m201 170 12 10-16 4" stroke="#292a25" stroke-width="3"/></svg><div class="race-bib"><span class="mono">ONE MORE KILOMETRE</span><b>042</b><span class="bib-line"></span><small>THE LONG WAY HOME</small></div></div><span class="mono">02 / In motion</span><h3>Chasing distance.</h3><p>Running, sport and the long-distance rhythm. A marathon is a good reason to keep showing up.</p></article>
-      <article class="life-item pop"><div class="life-object writing-scene" aria-hidden="true"><div class="novel-page"><span class="mono">CHAPTER ONE</span><strong>Somewhere,<br> something<br> begins.</strong><i></i><i></i><i></i><i></i><i></i></div><div class="pencil"></div></div><span class="mono">03 / Between the lines</span><h3>Writing worlds.</h3><p>Novels, characters and stories that keep growing beyond the first page.</p></article>
+  <section class="chapter-break" aria-label="Moving from silicon to intelligence" data-light-section>
+    <div class="track" aria-hidden="true"></div><div class="track" aria-hidden="true"></div><div class="track" aria-hidden="true"></div>
+    <h2 data-reveal>From silicon<br>to <em>intelligence.</em></h2><span>04 / BEYOND THE PROCESSOR</span>
+  </section>
+
+  <!-- ACT IV / Real AI practice in a visual system distinct from the hardware model. -->
+  <section id="speech" class="sara-section" data-light-section>
+    <div class="shell sara-inner">
+      <div data-reveal><span class="eyebrow">04 / LANGUAGE & MACHINE PERCEPTION</span><h2 class="sara-title">SARA<em>.ai</em></h2>
+        <p class="sara-lead">Giving machines<br>a voice that sounds<br>a little more like us.</p>
+        <p class="sara-descr">An ongoing, independent speech project exploring code-switched Hindi–English recognition, Roman Hinglish transcription and text-to-speech. Building datasets, evaluation workflows and model experiments with accessible tooling.</p>
+        <div class="pill-row"><span>Speech-to-text</span><span>Hinglish</span><span>TTS research</span><span>Model experiments</span></div>
+        <a class="arrow-link" href="https://github.com/sudhanshu-mishr/sara.ai" target="_blank" rel="noopener noreferrer">OPEN THE SARA PROJECT <i>↗</i></a>
+      </div>
+      <div class="sara-visual" data-reveal style="--delay:120ms">
+        <div class="speech-label">SARA / SIGNAL STUDY 002</div><div class="speech-label end">NOT A LIVE MICROPHONE<br>AN EXPERIMENTAL INTERFACE</div>
+        <div class="voice-orbit" aria-hidden="true"></div>
+        <div class="speech-float one" aria-hidden="true"><small>INPUT / ROMAN HINGLISH</small>“koi baat nahi bhai...”</div>
+        <div class="voice-device" aria-label="Stylized SARA speech device illustration"><div class="voice-head"><b>SARA.</b><span>VOICE / LAB</span></div><div class="voice-wave" aria-hidden="true"></div><div class="voice-bottom"><span>SPEECH INTELLIGENCE</span><span>STT + TTS</span></div></div>
+        <div class="speech-float two" aria-hidden="true"><small>OUTPUT / STYLE TARGET</small>“samajh gaya.”</div>
+      </div>
     </div>
-  </div></section>
+  </section>
+
+  <!-- ACT V / A selected, deliberately edited portfolio, not a dump of repositories. -->
+  <section id="work" class="projects-section" data-light-section>
+    <div class="shell">
+      <div class="section-topline"><span>05 / A SELECTED BODY OF WORK</span><span>INDEPENDENT EXPERIMENTS / 2025—2026</span></div>
+      <div class="projects-head"><h2 data-reveal>Curious<br><em>by design.</em></h2><p data-reveal>The projects that say something about how I think: intelligence, systems, people and the interfaces between them.</p></div>
+      <div class="project-list">
+        <article class="project-card" data-reveal>
+          <a class="project-window project-xyn" href="https://github.com/sudhanshu-mishr/xyndra" target="_blank" rel="noopener noreferrer" aria-label="View Xyndra repository">
+            <span class="project-num">01 / PERSONAL INTELLIGENCE</span>
+            <div class="xyn-card"><small>A MESSAGE, A PERSONALITY.</small><p>“Bro, are you coming tomorrow?”</p></div>
+            <div class="xyn-card second"><small>A DRAFT, IN YOUR OWN VOICE.</small><p>“dekhte hain bhai, kal batata hu.”</p></div>
+          </a>
+          <div class="project-caption"><div><small>AI SYSTEMS / PROTOTYPE</small><h3>Xyndra</h3></div><p>A privacy-first personal reply copilot exploring style adaptation and approval-based messaging.</p></div>
+        </article>
+        <article class="project-card" data-reveal style="--delay:90ms">
+          <a class="project-window project-mind" href="https://github.com/sudhanshu-mishr/mindgap" target="_blank" rel="noopener noreferrer" aria-label="View Mindgap repository">
+            <span class="project-num">02 / HUMAN × MACHINE</span><div class="orbit-field" aria-hidden="true"></div><strong class="mind-title">MIND<br>GAP<span style="font-family:Georgia;font-weight:400">.</span></strong><span class="corner-type">HOW MUCH OF<br>OUR THINKING<br>DO WE OUTSOURCE?</span>
+          </a><div class="project-caption"><div><small>COGNITION / RESEARCH COMPANION</small><h3>Mindgap</h3></div><p>An experimental interactive companion to questions about attention, memory and AI dependence.</p></div>
+        </article>
+        <article class="project-card" data-reveal>
+          <a class="project-window project-book" href="https://github.com/sudhanshu-mishr/bookvoice" target="_blank" rel="noopener noreferrer" aria-label="View BookVoice repository"><span class="project-num">03 / SPEECH × STORY</span><div class="bookobject"><small>INDEPENDENT PROJECT / 003</small><h3>Stories<br>should<br><em>sound.</em></h3><small>BOOKVOICE</small></div><span class="bookdisc">▶</span></a>
+          <div class="project-caption"><div><small>GENERATIVE AUDIO / EARLY BUILD</small><h3>BookVoice</h3></div><p>An audiobook creation architecture exploring open TTS, private storage and automated audio workflows.</p></div>
+        </article>
+        <article class="project-card" data-reveal style="--delay:90ms">
+          <a class="project-window project-roast" href="https://github.com/sudhanshu-mishr/roastme" target="_blank" rel="noopener noreferrer" aria-label="View ROAST.ME repository"><span class="project-num">04 / CREATIVE ENGINEERING</span><strong class="roast-poster">TOO<br><em>HONEST?</em></strong><span class="roast-stamp">NO HARD<br>FEELINGS<br>JUST CODE</span></a>
+          <div class="project-caption"><div><small>INTERACTIVE WEB / EXPERIMENT</small><h3>ROAST.ME</h3></div><p>An irreverent browser experience built with rule-based comedy and optional on-device AI.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VI / Research is clearly a working manuscript, not a published paper. -->
+  <section id="research" class="research-section" data-light-section>
+    <div class="shell">
+      <div class="section-topline"><span>06 / INDEPENDENT RESEARCH</span><span>THE OUTSOURCED MIND / WORKING MANUSCRIPT</span></div>
+      <div class="research-grid">
+        <div class="research-paper" data-reveal><small>FIELD NOTE / 001 — SUDHANSHU MISHRA</small><h3>The<br>Outsourced<br><em>Mind.</em></h3><span class="paperline"></span><small style="position:absolute;bottom:40px">WHAT HAPPENS WHEN WE LET MACHINES THINK FOR US?</small><div class="papercircle" aria-hidden="true"></div></div>
+        <div class="research-head" data-reveal style="--delay:90ms"><span class="eyebrow">RESEARCH / A QUESTION, NOT A CONCLUSION</span><h2 style="margin-top:25px">When<br>machines<br><em>think for us.</em></h2>
+          <div class="research-copy"><p>I'm investigating the relationship between generative AI reliance, short-form media, attention and intellectual autonomy.</p><p>Mindgap explores how these questions might become interactive assessments. The research design is evolving; published or peer-reviewed results are not claimed.</p></div><p class="research-note">STATUS / INDEPENDENT WORK · UNPUBLISHED</p>
+          <a href="https://github.com/sudhanshu-mishr/mindgap" target="_blank" rel="noopener noreferrer" class="arrow-link">VIEW THE COMPANION EXPERIMENT <i>↗</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VII / The human, intentionally unprocessed. -->
+  <section id="about" class="about-section" data-dark-section>
+    <div class="shell about-grid">
+      <div data-reveal><span class="eyebrow">07 / THE PERSON BEHIND THE SYSTEMS</span><h2 class="about-title">I learn<br>by <em>building.</em></h2><p class="about-copy">I'm Sudhanshu, a second-year B.Tech VLSI student. I care about digital design, processor architecture, AI accelerators and the feeling of taking a thought from an idea into something real. I also write code, make interfaces and follow whatever I'm curious about next.</p>
+        <div class="about-details"><p><strong>01 / HARDWARE</strong> RTL · RISC-V · digital logic · verification</p><p><strong>02 / INTELLIGENCE</strong> speech · ML · local models · NPU exploration</p><p><strong>03 / EXPERIENCE</strong> React · TypeScript · creative development</p></div>
+        <a class="arch-cta" href="https://github.com/sudhanshu-mishr" target="_blank" rel="noopener noreferrer">SEE THE GITHUB PROFILE <b>↗</b></a>
+      </div>
+      <figure class="portrait-matte" data-reveal style="--delay:125ms"><img src="assets/portrait.webp" alt="Black-and-white studio portrait of Sudhanshu with curly hair, wearing a dark jacket." width="1086" height="1448" loading="lazy" decoding="async"><figcaption><span>THE HUMAN BEHIND THE HARDWARE</span><span>NOT A 3D MODEL.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="life" class="life-section" data-light-section>
+    <div class="shell"><div class="section-topline"><span>08 / OFF THE CLOCK</span><span>THE REST OF MY FREQUENCIES</span></div><div class="life-head"><h2 data-reveal>A little more<br><em>than code.</em></h2><p data-reveal>I love engineering. I also love being human. Those things make each other better.</p></div>
+      <div class="life-rows">
+        <article class="life-row" data-reveal><span class="num">01</span><h3>Making <em>music.</em></h3><p>Songwriting, guitar, and finding a melody for the things I haven't found the right words for.</p><span class="symbol" aria-hidden="true">♪</span></article>
+        <article class="life-row" data-reveal><span class="num">02</span><h3>Running <em>far.</em></h3><p>Sports, long-distance running and the kind of discipline that only shows up after a few kilometres.</p><span class="symbol" aria-hidden="true">↗</span></article>
+        <article class="life-row" data-reveal><span class="num">03</span><h3>Writing <em>worlds.</em></h3><p>Novels, characters and stories that keep finding new ways to surprise me.</p><span class="symbol" aria-hidden="true">✳</span></article>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="footer" id="contact"><div class="shell"><div class="footer-top reveal"><span class="mono"><i class="live-dot"></i> Always up for a good conversation</span><a class="back-top" href="#top" aria-label="Back to top">↑</a></div><a class="footer-cta reveal" href="https://github.com/sudhanshu-mishr"><span>Let’s make<br> <em>something.</em></span><span class="footer-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="footer-links"><p>Chips, AI, an interesting idea.<br> Find me on GitHub.</p><a class="text-link" href="https://github.com/sudhanshu-mishr">Start a conversation <span class="arrow-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="footer-bottom mono"><span>© 2026 Sudhanshu Mishra</span><span>Built with curiosity.</span><span>India, Earth.</span></div></div></footer>
+
+<footer id="contact" class="footer" data-dark-section>
+  <div class="shell">
+    <div class="footer-top"><span>08 / THE NEXT EXPERIMENT</span><a href="#top">BACK TO THE TOP ↑</a></div>
+    <h2 data-reveal>Let's make<br><em>something real.</em></h2>
+    <a class="footer-link" href="https://github.com/sudhanshu-mishr" target="_blank" rel="noopener noreferrer"><span>Find me on GitHub. Start a conversation.</span><span aria-hidden="true">↗</span></a>
+    <div class="footer-bottom"><span>© 2026 SUDHANSHU MISHRA</span><span>FROM SILICON TO INTELLIGENCE.</span><a href="#top">DESIGNED TO KEEP MOVING ↑</a></div>
+  </div>
+</footer>
 </body>
 </html>
