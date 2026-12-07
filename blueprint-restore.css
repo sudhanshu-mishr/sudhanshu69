@@ -1,0 +1,141 @@
+/* V7 — restored white architectural study.
+   This deliberately revives the earlier pinned orthographic chapter as a
+   distinct act AFTER the newer Anime.js movie. */
+.blueprint-restored{
+  background:#e8ede8;
+  height:490svh;
+  min-height:2750px;
+  color:#1b2a22;
+  isolation:isolate;
+}
+.blueprint-restored .exploded-sticky{
+  background:#eff1ea;
+  --blueprint-progress:0;
+  --blueprint-blackout:0;
+}
+.blueprint-restored .exploded-sticky:before{
+  background:
+    radial-gradient(ellipse at 67% 52%,#fdfdf9 0%,#f2f4ed 35%,#dfe6dc 94%);
+  opacity:1;
+}
+.blueprint-restored .exploded-sticky:after{
+  z-index:2;
+  background:linear-gradient(90deg,#eef1eb 0%,#eef1ebf5 17%,#eef1ebaf 35%,transparent 65%);
+  opacity:.87;
+}
+.blueprint-restored .cad-grid{
+  opacity:.52;
+  background-size:42px 42px;
+  background-image:linear-gradient(#81948829 1px,transparent 1px),linear-gradient(90deg,#81948829 1px,transparent 1px);
+  mask-image:linear-gradient(90deg,transparent 5%,#0009 54%,transparent 96%);
+}
+.blueprint-restored .cad-tech-layer{
+  opacity:.34;
+  background-size:16px 16px;
+}
+.blueprint-restored .cad-canvas{
+  z-index:2;
+  inset:2% -1% 0 26%;
+  width:75%;
+  height:96%;
+  opacity:1;
+  filter:contrast(1.19) saturate(.68);
+  transform:translate3d(0,0,0);
+}
+.blueprint-restored .cad-header,
+.blueprint-restored .cad-annotation,
+.blueprint-restored .cad-legend,
+.blueprint-restored .cad-side{
+  z-index:6;
+}
+.blueprint-restored .cad-header{
+  color:#5c7164;
+  border-color:#7287757a;
+}
+.blueprint-restored .cad-header strong{color:#24352b}
+.blueprint-restored .cad-kicker{color:#577e61}
+.blueprint-restored .cad-copy{z-index:5;width:33%;top:52%}
+.blueprint-restored .cad-phase h2{font-size:clamp(48px,6vw,105px)}
+.blueprint-restored .cad-phase h2 em{color:#5d8a66}
+.blueprint-restored .cad-phase p{max-width:335px;color:#5f7065}
+.blueprint-restored .cad-phase .step-status{color:#628368}
+.blueprint-restored .cad-stepper{z-index:7}
+.blueprint-restored .cad-stepper button{
+  border-color:#708979;
+  color:#506c58;
+  background:#edf2ebbe;
+  transition:transform .25s, background .25s,color .25s,border-color .25s;
+}
+.blueprint-restored .cad-stepper button:hover{transform:translateY(-2px)}
+.blueprint-restored .cad-stepper button[aria-pressed=true]{background:#243d2d;color:#f1f7e9;border-color:#243d2d}
+.blueprint-restored .cad-progress{z-index:10;background:#b2c6b5;height:3px}
+.blueprint-restored .cad-progress i{background:#315a3f;transform:scaleX(var(--blueprint-progress))}
+.blueprint-restored .cad-annotation{color:#647a6a}
+.blueprint-restored .cad-annotation b{color:#2a4532}
+.blueprint-restored .cad-legend,.blueprint-restored .cad-side{color:#607967}
+.blueprint-restored .cad-side{letter-spacing:.12em}
+.blueprint-restored .blueprint-outro{
+  position:absolute;z-index:8;inset:0;pointer-events:none;opacity:var(--blueprint-blackout);
+  color:#e5f7e1;background:radial-gradient(ellipse at 55% 55%,#253a30,#0f1614 75%);
+  display:flex;align-items:center;justify-content:center;
+}
+.blueprint-restored .blueprint-outro .outro-copy{text-align:center;transform:translateY(calc(32px * (1 - var(--blueprint-blackout))))}
+.blueprint-restored .blueprint-outro strong{
+  font-size:clamp(42px,7.5vw,126px);letter-spacing:-.088em;font-weight:480;line-height:.94;display:block;
+}
+.blueprint-restored .blueprint-outro strong em{font:italic 400 1em Georgia,serif;color:#bce7b4}
+.blueprint-restored .blueprint-outro span{display:block;margin-bottom:18px;font:10px var(--mono);letter-spacing:.12em;color:#b4cbaa}
+.blueprint-restored .blueprint-outline{
+  position:absolute;z-index:4;top:0;bottom:0;left:calc(50% - 1px);width:1px;
+  background:linear-gradient(180deg,#738c723d,transparent 40%,transparent 60%,#738c7238);
+  pointer-events:none;
+}
+.blueprint-restored .blueprint-rulers{
+  position:absolute;z-index:4;left:0;right:0;bottom:0;height:9px;
+  background:repeating-linear-gradient(90deg,#657d6642 0 1px,transparent 1px 16px);
+  opacity:.8;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
+}
+@media(max-width:1100px){
+ .blueprint-restored .cad-canvas{inset:3% -2% 0 20%;width:82%;height:95%}
+ .blueprint-restored .cad-copy{width:38%}
+}
+@media(max-width:760px){
+ .blueprint-restored{height:385svh;min-height:2150px}
+ .blueprint-restored .exploded-sticky{min-height:530px}
+ .blueprint-restored .exploded-sticky:after{
+   background:linear-gradient(180deg,#eff2ed 0%,#eff2eddb 24%,transparent 50%);
+   opacity:1;
+ }
+ .blueprint-restored .cad-canvas{inset:30% 0 0 0;width:100%;height:65%;filter:contrast(1.17) saturate(.63)}
+ .blueprint-restored .cad-copy{left:20px;top:19%;width:calc(100% - 40px)}
+ .blueprint-restored .cad-phase h2{font-size:clamp(41px,10.8vw,76px)}
+ .blueprint-restored .cad-phase p{max-width:275px;font-size:11px;margin-top:15px;line-height:1.55}
+ .blueprint-restored .cad-phase .step-status{margin-top:10px}
+ .blueprint-restored .cad-header{top:85px;left:20px;right:20px}
+ .blueprint-restored .cad-kicker{font-size:8px}
+ .blueprint-restored .cad-annotation{display:none}
+ .blueprint-restored .cad-stepper{bottom:58px;left:20px}
+ .blueprint-restored .cad-side{right:20px;bottom:20px}
+ .blueprint-restored .cad-legend{left:20px;bottom:20px;font-size:7px}
+ .blueprint-restored .cad-legend{max-width:180px}
+ .blueprint-restored .blueprint-outline{display:none}
+}
+@media(max-width:390px){
+ .blueprint-restored .cad-header{font-size:7px}
+ .blueprint-restored .cad-header strong{max-width:120px}
+ .blueprint-restored .cad-phase h2{font-size:clamp(39px,10.2vw,52px)}
+ .blueprint-restored .cad-canvas{inset:29% 0 0 0;height:67%}
+ .blueprint-restored .cad-copy{top:18%}
+ .blueprint-restored .cad-legend{max-width:150px}
+}
+@media(max-height:600px) and (min-width:761px){
+ .blueprint-restored .cad-copy{top:52%}
+ .blueprint-restored .cad-phase h2{font-size:clamp(40px,5vw,74px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .blueprint-restored{height:auto!important;min-height:0!important}
+ .blueprint-restored .exploded-sticky{position:relative!important;min-height:760px!important}
+ .blueprint-restored .cad-phase{display:none!important}
+ .blueprint-restored .cad-phase:last-child{display:grid!important;opacity:1!important;visibility:visible!important;transform:none!important}
+ .blueprint-restored .blueprint-outro{display:none!important}
+}
