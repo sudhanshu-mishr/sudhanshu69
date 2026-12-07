@@ -175,3 +175,74 @@ html.motion-off .voice-orbit,html.motion-off .voice-wave i,html.motion-off .orbi
 .contact-link{padding:9px 8px;font-size:8px}
 .cad-copy{width:82%}
 }
+
+/* V5 / PRODUCT-RENDER FINISH: the first two chapters now use shaded solid geometry.
+   The narrative sections below remain untouched. */
+.hero-chapter{height:178svh;min-height:1020px}
+.hero-sticky{background:radial-gradient(ellipse at 74% 48%,#1b2728 0%,#101718 31%,#080b0d 71%,#07090b 100%)}
+.hero-grid{background-size:69px 69px;opacity:.56;mask-image:radial-gradient(ellipse at 66% 53%,#0000 4%,#0007 26%,transparent 73%)}
+.hero-bloom{box-shadow:0 0 190px 55px #9feea40b}
+.hero-canvas{right:-1%;top:2%;width:74%;height:96%;opacity:1;will-change:transform}
+.hero-vignette{background:linear-gradient(90deg,#080b0cf7 0%,#080b0cdb 25%,#080b0c14 58%,#080b0c00 100%),linear-gradient(0deg,#080b0ce1 0%,transparent 20%,transparent 72%,#080b0c9c 100%)}
+.hero-content{padding-top:clamp(165px,20svh,245px)}
+.hero-title{letter-spacing:-.092em}
+.hero-readout{right:5%;top:25%;color:#a9c1b8;text-shadow:0 1px 4px #030b0a8c}
+.hero-readout b{color:#b9facd}
+.hero-chapter .hero-bottom{border-top-color:#c2d5ca30}
+.exploded-chapter{height:430svh;min-height:2400px;background:#e5e9e4}
+.exploded-sticky{background:radial-gradient(ellipse at 66% 47%,#f4f5ef 0%,#e7ebe5 50%,#d9ded7 100%)}
+.exploded-sticky:before{background:radial-gradient(ellipse at 65% 48%,#fffefa 0%,#edf0e9 43%,#d9ddd7 87%);opacity:.72}
+.exploded-sticky:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#e9ece6 0%,#e9ece6e0 24%,#e9ece64a 45%,transparent 64%);opacity:.85}
+.cad-tech-layer{opacity:.28}
+.cad-grid{background-size:75px 75px;opacity:.53}
+.cad-canvas{top:1.5%;height:97%;left:31%;width:69%;z-index:2;will-change:transform}
+.cad-copy{z-index:4;top:52%;width:34%}
+.cad-header,.cad-annotation,.cad-legend,.cad-side{z-index:5}
+.cad-kicker{letter-spacing:.14em}
+.cad-phase h2{font-weight:540}
+.cad-phase p{max-width:320px}
+.cad-annotation{font-size:9px;letter-spacing:.1em}
+.cad-stepper{z-index:6}
+.cad-progress{height:3px}
+@media(max-width:1100px){
+ .hero-canvas{width:83%;right:-8%;top:5%;height:90%}
+ .cad-canvas{left:23%;width:77%;top:1%;height:98%}
+ .cad-copy{width:37%}
+}
+@media(max-width:760px){
+ .hero-chapter{height:154svh;min-height:990px}
+ .hero-canvas{right:-13%;top:21%;width:137%;height:68%;opacity:1}
+ .hero-vignette{background:linear-gradient(180deg,#070a0bd1 0%,#07090b69 27%,#07090b00 43%,#07090b99 87%,#07090be8 100%),linear-gradient(90deg,#07090b73,transparent 100%)}
+ .hero-content{padding-top:137px}
+ .hero-sub{max-width:290px}
+ .exploded-chapter{height:340svh;min-height:1720px}
+ .exploded-sticky:after{background:linear-gradient(180deg,#e8ece8 0%,#e8ece8c4 23%,transparent 43%)}
+ .cad-canvas{left:0;top:25%;width:100%;height:70%;opacity:.99}
+ .cad-copy{top:19%;left:19px;width:83%;z-index:4}
+ .cad-phase p{max-width:270px}
+ .cad-header{z-index:5}
+ .cad-annotation{opacity:.75}
+}
+@media(max-width:390px){
+ .hero-canvas{top:20%;height:70%}
+ .cad-phase h2{font-size:42px}
+ .cad-phase p{font-size:11px}
+ .cad-canvas{top:27%;height:68%}
+}
+@media(max-height:650px) and (min-width:761px){
+ .hero-canvas{top:5%;height:95%}
+ .cad-canvas{top:0;height:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-chapter,.exploded-chapter{height:auto!important;min-height:0!important}
+ .hero-sticky,.exploded-sticky{position:relative!important;min-height:760px!important}
+ .cad-phase:last-child{opacity:1;visibility:visible}
+}
+
+/* V5 / seamless film-to-CAD dissolve and CAD legibility */
+.hero-sticky:after{content:"";position:absolute;inset:0;background:#e8ebe6;opacity:var(--hero-dissolve,0);pointer-events:none;z-index:9}
+.cad-copy{width:30%;max-width:360px}
+.cad-phase p{max-width:280px}
+.exploded-sticky:after{background:linear-gradient(90deg,#e9ece6 0%,#e9ece6f7 20%,#e9ece6ba 33%,#e9ece633 52%,transparent 65%)}
+@media(max-width:1100px) and (min-width:761px){.cad-copy{width:32%}.cad-phase p{max-width:250px}}
+@media(max-width:760px){.cad-copy{width:82%;max-width:none}.cad-phase p{max-width:260px}.exploded-sticky:after{background:linear-gradient(180deg,#e8ece8 0%,#e8ece8c4 22%,transparent 47%)}}
