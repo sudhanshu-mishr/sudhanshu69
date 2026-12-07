@@ -54,6 +54,7 @@
     status.phase=phase;
     pin.style.setProperty('--blueprint-progress',p.toFixed(4));
     pin.style.setProperty('--portal-open',reveal.toFixed(4));
+    pin.style.setProperty('--arch-iris-a',(1-reveal).toFixed(4));
     pin.style.setProperty('--arch-model-a',modelAlpha.toFixed(4));
     pin.style.setProperty('--arch-model-x',cameraX.toFixed(1)+'px');
     pin.style.setProperty('--arch-model-y',cameraY.toFixed(1)+'px');
@@ -98,6 +99,27 @@
   function queue(){
     if(!request)request=requestAnimationFrame(nativeUpdate);
   }
+  // The 2D architectural renderer is not loaded on the initial viewport.
+  // A generous prefetch margin lets deep links and fast scrolling render in time.
+  function loadDrawing(){
+    if(chapter.dataset.drawingReady)return;
+    chapter.dataset.drawingReady='requested';
+    const script=document.createElement('script');
+    script.src='machine-blueprint.js';
+    script.async=true;
+    script.onload=()=>{chapter.dataset.drawingReady='loaded';window.dispatchEvent(new CustomEvent('blueprint:scroll',{detail:status}));};
+    script.onerror=()=>{chapter.dataset.drawingReady='unavailable';};
+    document.head.appendChild(script);
+  }
+  if('IntersectionObserver'in window){
+    const io=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        io.disconnect();loadDrawing();
+      }
+    },{rootMargin:'1100px 0px 1100px 0px'});
+    io.observe(chapter);
+  } else loadDrawing();
+
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',()=>{
     render(position(),true);
