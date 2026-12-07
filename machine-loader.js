@@ -45,7 +45,7 @@
       if(entries.some(e=>e.isIntersecting)){
         watcher.disconnect();initialize();
       }
-    },{rootMargin:'950px 0px 950px 0px'});
+    },{rootMargin:'40px 0px 40px 0px'});
     watcher.observe(chapter);
   } else initialize();
 })();
