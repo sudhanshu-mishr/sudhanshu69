@@ -489,22 +489,16 @@
     request(){if(!this.active||this.frame)return;this.frame=requestAnimationFrame(this.boundDraw);}
     drawLoop(now=0){
       this.frame=0;if(!this.active||document.visibilityState==='hidden')return;
+      // Anime.js already scrubs the assembly with scroll; double-smoothing here
+      // added lag and caused dozens of needless canvas redraws after each input.
       const go=this.target;
-      const paused=this.paused();
-      const next=paused?go:mix(this.progress,go,.17);
-      const change=Math.abs(this.progress-next);
-      this.progress=change>.0003?next:go;
-      const moving=change>.0006;
-      if(!paused)this.time+=Math.min(Math.max(now-this.lastClock,0),50)||16;
-      this.lastClock=now;
-      // At most ~30 FPS, and only when visible; scroll updates remain responsive.
-      // The model is expensive to redraw. Limit the moving line-art to 30fps;
-      // on a stationary page render nothing after it reaches its target pose.
+      const changed=Math.abs(this.progress-go)>.00065;
+      this.progress=go;
       const due=now-this.lastFrame>=32;
-      if(due && (this.dirty||moving)){
+      if(due&&(this.dirty||changed)){
         this.render();this.lastFrame=now;this.dirty=false;
       }
-      if(moving||this.dirty)this.request();
+      if(!due&&(this.dirty||changed))this.request();
     }
   }
   try {
