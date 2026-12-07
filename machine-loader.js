@@ -23,6 +23,7 @@
     const ext=gl.getExtension('WEBGL_debug_renderer_info');
     const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';
     if(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(String(gpu))){
+      try{gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}
       fallback();return;
     }
   } catch (_) { /* Renderer identification is optional. */ }
