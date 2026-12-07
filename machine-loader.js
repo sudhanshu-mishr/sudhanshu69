@@ -17,6 +17,15 @@
     gl=c.getContext('webgl2',{failIfMajorPerformanceCaveat:true});
   } catch (_) { gl=null; }
   if(!gl){fallback();return;}
+  // A CPU-emulated WebGL driver can turn a 3D portfolio into a resource hog.
+  // Keep the lighter 2D animation for software GPUs and remote-desktop browsers.
+  try {
+    const ext=gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'';
+    if(/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(String(gpu))){
+      fallback();return;
+    }
+  } catch (_) { /* Renderer identification is optional. */ }
   import('https://cdn.jsdelivr.net/npm/three@0.187.0/+esm')
     .then(THREE=>import('./machine-real.js').then(({start})=>start(THREE)))
     .then(()=>root.classList.add('machine-real'))
