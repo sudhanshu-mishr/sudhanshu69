@@ -21,10 +21,10 @@
   <link rel="stylesheet" href="blueprint-restore.css">
   <link rel="stylesheet" href="architectural-motion.css">
   <link rel="stylesheet" href="studio-final.css">
-  <script type="module" src="anime-story.js"></script>
+  <link rel="stylesheet" href="pcb-refined.css">
+  <script type="module" src="pcb-story.js"></script>
   <script src="studio-final.js" defer></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <script src="machine-loader.js" defer></script>
   <script src="blueprint-controller.js" defer></script>
   <script type="application/ld+json">
   {
@@ -47,7 +47,7 @@
 <nav class="navbar" aria-label="Main navigation">
   <a class="mark" href="#top" aria-label="Sudhanshu Mishra — Home">sudhanshu<i aria-hidden="true"></i></a>
   <div class="navlinks"><a href="#architecture">AURA</a><a href="#work">Selected work</a><a href="#research">Research</a><a href="#about">About</a></div>
-  <div class="navlast"><button class="motion-toggle" type="button" aria-label="Pause animations" aria-pressed="false">Motion on</button><a href="#contact" class="contact-link">LET'S TALK ↗</a><button class="mobile-menu-trigger" type="button" aria-haspopup="dialog" aria-controls="studio-menu" aria-expanded="false">MENU<span aria-hidden="true"><i></i><i></i></span></button></div>
+  <div class="navlast"><a href="#contact" class="contact-link">LET'S TALK ↗</a><button class="mobile-menu-trigger" type="button" aria-haspopup="dialog" aria-controls="studio-menu" aria-expanded="false">MENU<span aria-hidden="true"><i></i><i></i></span></button></div>
 </nav>
 <nav class="nav-index" aria-label="Jump between portfolio chapters">
   <a href="#top" aria-label="Opening" aria-current="location" data-nav-chapter="top"><i class="active" aria-hidden="true"></i><span>01 / Opening</span></a>
@@ -103,80 +103,75 @@
     </div>
   </header>
 
-  <!-- CHAPTER 01 / ONE PERSISTENT OBJECT, MANY STATES.
-       Anime.js ScrollObserver synchronises the storytelling to native scroll.
-       The ring gradually becomes a solid mechanism and then an exploded study. -->
-  <section id="architecture" class="narrative-scroll" data-dark-section aria-label="Immersive animated introduction to AURA, told through scroll">
-    <div class="narrative-pin">
-      <div class="narrative-ink" aria-hidden="true"></div>
-      <div class="narrative-paper" aria-hidden="true"></div>
-      <div class="narrative-grid" aria-hidden="true"></div>
-      <div class="scene-number" aria-hidden="true"><span class="signal-dot"></span> STUDIO / SYSTEM STUDIES 001</div>
-      <div class="scene-position" aria-hidden="true"><span id="scene-index">01</span> <span class="muted">/ 06</span></div>
+  <!-- ACT II / The real original AURA PCB artwork, reinterpreted as a living circuit.
+       Scroll reveals how the CPU, peripherals and physical design connect.
+       No 3D mechanism appears here: the orthographic architecture follows next. -->
+  <section id="architecture" class="pcb-scroll" aria-labelledby="pcb-title" data-dark-section>
+    <div class="pcb-sticky">
+      <div class="pcb-dark-field" aria-hidden="true"></div>
+      <div class="pcb-grid" aria-hidden="true"></div>
+      <div class="pcb-ambient" aria-hidden="true"></div>
+      <div class="pcb-paper-transition" aria-hidden="true"></div>
 
-      <div class="scene-object" aria-hidden="true">
-        <div class="scope-aura"></div>
-        <div class="scope-device">
-          <svg class="scope-svg" viewBox="0 0 720 720" fill="none" aria-hidden="true" focusable="false">
-            <defs>
-              <radialGradient id="scope-backdrop"><stop offset="0" stop-color="#141c21"/><stop offset=".74" stop-color="#0e1318"/><stop offset="1" stop-color="#0c1115"/></radialGradient>
-              <linearGradient id="scope-wave" x1="200" y1="300" x2="540" y2="450"><stop stop-color="#ec4e62"/><stop offset="1" stop-color="#752637"/></linearGradient>
-              <filter id="scope-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <circle cx="360" cy="360" r="316" fill="url(#scope-backdrop)" stroke="#405057" stroke-width="2"/>
-            <circle cx="360" cy="360" r="327" stroke="#576766" stroke-opacity=".54" stroke-width="1.1"/>
-            <circle cx="360" cy="360" r="297" stroke="#70837c" stroke-opacity=".45" stroke-width="1"/>
-            <circle cx="360" cy="360" r="286" stroke="#4e6665" stroke-opacity=".45" stroke-width="1.5"/>
-            <circle cx="360" cy="360" r="260" stroke="#60797a" stroke-opacity=".43" stroke-width="2"/>
-            <g id="scope-ticks" stroke="#6f8f83"></g>
-            <g class="scope-arc-group" stroke-width="5" stroke-linecap="round" filter="url(#scope-glow)">
-              <circle cx="360" cy="360" r="315" stroke="#42f0c6" stroke-dasharray="154 1826" transform="rotate(-90 360 360)"/>
-              <circle cx="360" cy="360" r="315" stroke="#f8d65a" stroke-dasharray="260 1720" stroke-dashoffset="-340" transform="rotate(-90 360 360)"/>
-              <circle cx="360" cy="360" r="315" stroke="#388bff" stroke-dasharray="180 1800" stroke-dashoffset="-780" transform="rotate(-90 360 360)"/>
-              <circle cx="360" cy="360" r="315" stroke="#5eeaae" stroke-dasharray="200 1780" stroke-dashoffset="-1180" transform="rotate(-90 360 360)"/>
-              <circle cx="360" cy="360" r="315" stroke="#dca966" stroke-dasharray="145 1835" stroke-dashoffset="-1590" transform="rotate(-90 360 360)"/>
-            </g>
-            <g class="scope-ringlines"><circle cx="360" cy="360" r="236" stroke="#2c3a42" stroke-width="18" stroke-dasharray="150 35 85 190"/><circle cx="360" cy="360" r="222" stroke="#547078" stroke-opacity=".53" stroke-width="1"/><circle cx="360" cy="360" r="186" stroke="#516269" stroke-opacity=".27" stroke-width="1"/></g>
-            <g id="scope-pixels" fill="#db5662"></g>
-            <path class="scope-draw" d="M145 360C198 360 231 322 277 322C330 322 354 405 415 405C471 405 493 350 574 350" stroke="url(#scope-wave)" stroke-width="2.3" stroke-linecap="round"/>
-            <path class="scope-draw" d="M205 421C265 421 280 290 350 290C420 290 432 445 520 445" stroke="#b03947" stroke-opacity=".55" stroke-width="1.1"/>
-            <path class="scope-draw" d="M360 141V194M360 525V579M141 360H192M528 360H579" stroke="#c2bcb5" stroke-opacity=".45" stroke-width=".9"/>
-          </svg>
-          <span class="scope-centerline"></span>
-          <span class="scope-id">ARCHIVE 001 / DESIGNING THE UNKNOWN</span>
+      <div class="pcb-topline">
+        <span class="pcb-system-id"><span class="pcb-led" aria-hidden="true"></span> AURA ENGINEERING LAB / SYSTEM STUDY 001</span>
+        <span class="pcb-top-counter">CHAPTER <b id="pcb-scene-index">01</b> / 04</span>
+      </div>
+
+      <div class="pcb-scene">
+        <div class="pcb-copy">
+          <p class="pcb-overline">02 / THE ELECTRONIC FOUNDATION</p>
+          <div class="pcb-copy-stack" aria-live="off">
+            <article class="pcb-panel active" data-pcb-panel="0">
+              <span class="pcb-step">01 / IT BEGINS HERE</span>
+              <h2 id="pcb-title">Everything starts<br>with <em>a circuit.</em></h2>
+              <p class="pcb-description">Before the architecture, before the machine: an idea drawn in copper and connected by signals.</p>
+            </article>
+            <article class="pcb-panel" data-pcb-panel="1" aria-hidden="true">
+              <span class="pcb-step">02 / THE PROCESSOR</span>
+              <h2>At the heart,<br><em>the core.</em></h2>
+              <p class="pcb-description">Program counter, register file, decoder, ALU and memory — pieces of a modular RV32I learning project.</p>
+            </article>
+            <article class="pcb-panel" data-pcb-panel="2" aria-hidden="true">
+              <span class="pcb-step">03 / THE SIGNAL PATH</span>
+              <h2>Follow<br><em>every signal.</em></h2>
+              <p class="pcb-description">Control and data turn independent blocks into a system. UART and timer are shown as planned peripherals.</p>
+            </article>
+            <article class="pcb-panel" data-pcb-panel="3" aria-hidden="true">
+              <span class="pcb-step">04 / FROM RTL TO REALITY</span>
+              <h2>Then make<br>it <em>physical.</em></h2>
+              <p class="pcb-description">From SystemVerilog to verification, synthesis and layout — my ongoing path from logic into silicon.</p>
+            </article>
+          </div>
+          <div class="pcb-copy-footer">
+            <div class="pcb-spec"><span>ISA</span><strong>RV32I / 32 BIT</strong></div>
+            <div class="pcb-spec"><span>DESIGN</span><strong>CONCEPT / IN DEVELOPMENT</strong></div>
+          </div>
+        </div>
+
+        <div class="pcb-visual">
+          <div class="pcb-visual-well" aria-hidden="true"></div>
+          <div class="pcb-board-rotator">
+            <div class="pcb-board-shadow" aria-hidden="true"></div>
+            <div class="pcb-board-shell" role="img" aria-label="Original AURA concept circuit board. The labeled processor, memory, peripherals and signal routes are highlighted as the page scrolls.">
+              <img src="assets/aura-original-board.svg" class="pcb-static-board" alt="" width="900" height="540" decoding="async" loading="eager"/>
+            </div>
+          </div>
+          <div class="pcb-bracket pcb-bracket-a" aria-hidden="true"></div>
+          <div class="pcb-bracket pcb-bracket-b" aria-hidden="true"></div>
+          <div class="pcb-crosshair" aria-hidden="true"></div>
+          <span class="pcb-annotation top" aria-hidden="true">FIG. 02 — ORIGINAL AURA CONCEPT BOARD</span>
+          <span class="pcb-annotation bottom" aria-hidden="true">PCB CONCEPT / NOT A FABRICATED CHIP</span>
         </div>
       </div>
-      <canvas id="hero-machine" class="narrative-machine machine-hero" role="img" aria-label="Progressive engineering visualization of a conceptual system as you scroll"></canvas>
-      <canvas id="cad-machine" class="narrative-machine machine-cad" tabindex="0" role="img" aria-label="3D conceptual system assembly showing an exploded processor housing, bearings, gears, controller and fasteners; use arrow keys or drag to orbit"></canvas>
 
-      <svg class="narrative-traces" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="technical-trace" d="M900 0V80L975 150H1115L1225 260H1440"/>
-        <path class="technical-trace" d="M1440 620H1250L1198 565H1085L920 400"/>
-        <path class="technical-trace" d="M600 0V105L750 225H990"/>
-        <path class="technical-trace" d="M820 900V750L900 670H1040L1140 570"/>
-        <path class="technical-trace" d="M1440 375H1300L1240 435H1100"/>
-        <path class="technical-trace" d="M715 900V782L660 728H580"/>
-      </svg>
-
-      <div class="narrative-info">
-        <div class="narrative-kicker" id="narrative-kicker">PART 01 / THE BEGINNING</div>
-        <div class="narrative-panels">
-          <article class="narrative-panel active" data-scene="0"><p class="narrative-small">AN IDEA IS ALWAYS THE START</p><h2>What if<br>we <em>built it?</em></h2><p class="narrative-desc">An idea starts as a sketch. Keep going, and it begins to move.</p></article>
-          <article class="narrative-panel" data-scene="1"><p class="narrative-small">01 / SIGNAL</p><h2>First,<br>a <em>spark.</em></h2><p class="narrative-desc">Shapes follow patterns. Patterns become signals. Signals become something you can understand.</p></article>
-          <article class="narrative-panel" data-scene="2"><p class="narrative-small">02 / STRUCTURE</p><h2>Watch it<br>take <em>shape.</em></h2><p class="narrative-desc">The drawing gains mass and light. Details you couldn't see before begin to appear.</p></article>
-          <article class="narrative-panel" data-scene="3"><p class="narrative-small">03 / FORM</p><h2>Not just<br>on the <em>surface.</em></h2><p class="narrative-desc">Think beyond the outside. Every connection matters, and every layer tells a different story.</p></article>
-          <article class="narrative-panel" data-scene="4"><p class="narrative-small">04 / ANATOMY</p><h2>Take it<br><em>apart.</em></h2><p class="narrative-desc">A scroll-controlled cutaway. Separate the housing, bearings and logic layer to explore the system.</p></article>
-          <article class="narrative-panel" data-scene="5"><p class="narrative-small">05 / AURA SOC / IN DEVELOPMENT</p><h2>Build it<br><em>for real.</em></h2><p class="narrative-desc">AURA-RV: my ongoing RISC-V engineering project, and the route from RTL toward a complete system.</p></article>
-        </div>
-        <div class="narrative-footnote" id="narrative-footnote">CONTINUOUS SCROLL / FOLLOW THE FORM</div>
+      <div class="pcb-right-rail" aria-hidden="true"><i></i><span>INSTRUCTIONS → SIGNALS → SILICON</span></div>
+      <div class="pcb-bottomline">
+        <span>AURA-RV / THE ORIGINAL SIGNAL STUDY</span>
+        <div class="pcb-chapter-dots" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i></div>
+        <span>SCROLL TO TRACE THE SYSTEM <b aria-hidden="true">↓</b></span>
       </div>
-      <div class="narrative-side" aria-hidden="true"><div class="narrative-side-line"></div><span>AN EXPLORATION OF STRUCTURE</span></div>
-      <div class="narrative-bottom">
-        <span>DESIGN STUDY / CONCEPTUAL VISUALIZATION</span>
-        <div class="narrative-steps" aria-hidden="true"><span class="lit"></span><span></span><span></span><span></span><span></span><span></span></div>
-        <span>SCROLL TO CHANGE THE SCENE &nbsp; ↓</span>
-      </div>
-      <div class="narrative-progress" aria-hidden="true"><i></i></div>
+      <div class="pcb-scroll-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
