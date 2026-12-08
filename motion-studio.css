@@ -1,0 +1,110 @@
+/* STUDIO 11 — a continuous signal-to-silicon film.
+ * Geometry is conceptual artwork; all motion is directed by named Anime.js
+ * timelines. Transform/opacity are composited; no expensive layout animation. */
+.pcb-scroll{height:650svh;min-height:3650px;background:#101b17}
+.pcb-sticky{background:#101b17}
+.pcb-dark-field{background:radial-gradient(ellipse at 72% 48%,#2d483b 0%,#172c25 36%,#101d19 64%,#0d1714 100%)}
+.pcb-grid{opacity:.36}
+.pcb-ambient{opacity:.66}
+.pcb-paper-transition{background:#101b17;opacity:0;z-index:8}
+.pcb-entry-wash{z-index:9;opacity:0}
+.pcb-copy,.pcb-scene,.pcb-topline,.pcb-bottomline,.pcb-right-rail{transform:none;opacity:1}
+.pcb-panel,.pcb-panel.active{opacity:0;transform:none;will-change:auto}
+.pcb-panel:first-child{opacity:1}
+.pcb-panel h2{letter-spacing:-.077em}
+.pcb-panel h2 em{color:#d0e6ad}
+.pcb-description{color:#cadbd0}
+.pcb-overline,.pcb-step{color:#badcb0}
+.pcb-visual{perspective:1600px;perspective-origin:48% 45%;isolation:isolate;z-index:2}
+.pcb-board-rotator{transform:rotateX(12deg) rotateY(-12deg) rotateZ(-3deg) scale(.82);transform-style:preserve-3d;opacity:1;width:min(62vw,750px);will-change:transform,opacity}
+.pcb-board-shell{transform-style:preserve-3d;z-index:4;filter:drop-shadow(0 10px 8px #050e0966);isolation:isolate}
+.pcb-board-shell svg{overflow:visible}
+.pcb-board-shadow{filter:blur(38px);opacity:.55;transform:translate3d(12px,38px,-70px)}
+.pcb-layer-stack{position:absolute;inset:0;transform-style:preserve-3d;z-index:2;pointer-events:none}
+.pcb-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translate3d(0,0,-3px);transform-origin:center;filter:drop-shadow(0 10px 14px #050e0955);will-change:transform,opacity}
+.pcb-copper{z-index:2}
+.pcb-substrate{z-index:1}
+.pcb-scanline{position:absolute;left:8%;right:8%;top:8%;height:1px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#d4efb1 35%,#d4efb1 65%,transparent);box-shadow:0 0 15px #c7e9a57d;z-index:9}
+.pcb-inline-svg .hw-component{transform-box:fill-box;transform-origin:center;transition:none;opacity:.80}
+.pcb-inline-svg .hw-component.hot{filter:none;opacity:1}
+.pcb-inline-svg .hw-led{fill:#b6e4a4}
+.pcb-inline-svg .hw-trace{stroke:#89ac88;opacity:.66}
+.pcb-inline-svg .hw-signal{stroke:#d5f3a3;animation-duration:2.6s;stroke-width:3.2}
+.pcb-route-ink{fill:none;stroke:#c6e9a2;stroke-width:2.8;opacity:0;stroke-linecap:round;pointer-events:none}
+.pcb-route-ink[data-route="soc"]{stroke:#8ce4cb}
+.pcb-route-ink[data-route="silicon"]{stroke:#e9c48b}
+.pcb-scroll:not(.is-visible) .hw-led,.pcb-scroll:not(.is-visible) .pcb-led,.pcb-scroll:not(.is-visible) .hw-signal{animation-play-state:paused}
+.pcb-scroll-progress i{transform:scaleX(0)}
+/* Single model, one camera, two rendering styles. The dark metallic
+ * presentation becomes the original light architectural drawing in place. */
+.architecture-film{height:620svh;min-height:3550px}
+.architecture-film .exploded-sticky{background:#ecf0e8;--arch-model-a:1;--arch-path-a:1;--portal-open:1;--arch-iris-a:0;--arch-exit:0}
+.cad-solid-field{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 68% 50%,#2a3c34 0%,#192821 40%,#101b17 72%)}
+.architecture-film .cad-grid{opacity:.18}
+.architecture-film .architecture-lightwell{opacity:.56;transform:none}
+.architecture-film .architecture-iris{display:none}
+.architecture-film .exploded-sticky:after{z-index:1;background:linear-gradient(90deg,#ecf0e8 0%,#ecf0e8d0 24%,#ecf0e86b 47%,transparent 70%);opacity:.55}
+.architecture-film .cad-canvas{z-index:3;filter:none;transform:none;opacity:1;mask-image:none;-webkit-mask-image:none;will-change:auto}
+.architecture-film .architecture-paths{z-index:4;opacity:1;mix-blend-mode:normal;pointer-events:none}
+.architecture-film .architecture-draw{stroke:#779c88;opacity:.75}
+.architecture-film .architecture-orbit{opacity:.35}
+.architecture-film .cad-copy{transform:translate3d(0,-43%,0);z-index:7}
+.architecture-film .cad-phase{opacity:0!important;visibility:visible!important;transform:none!important;will-change:auto}
+.architecture-film .cad-phase.active{opacity:1!important}
+.architecture-film .cad-phase{transition:none!important}
+.architecture-film .cad-phase h2{letter-spacing:-.077em}
+.architecture-film .cad-phase h2 em{color:#547861}
+.architecture-film .cad-copy p{color:#455e4c}
+.architecture-film .cad-header strong{color:#26392e}
+.architecture-film .cad-progress i{transform:scaleX(0)}
+.architecture-film .blueprint-outro{opacity:0}
+.architecture-film .blueprint-outro .outro-copy{transform:none}
+.architecture-film .cad-side,.architecture-film .cad-annotation,.architecture-film .cad-legend{transition:color .3s}
+.architecture-film.solid-mode .cad-header,.architecture-film.solid-mode .cad-header strong,
+.architecture-film.solid-mode .cad-kicker,.architecture-film.solid-mode .cad-copy p,
+.architecture-film.solid-mode .cad-phase .step-status,.architecture-film.solid-mode .cad-annotation,.architecture-film.solid-mode .cad-annotation b,
+.architecture-film.solid-mode .cad-legend,.architecture-film.solid-mode .cad-side,
+.architecture-film.solid-mode .architecture-guide{color:#c1d6c7}
+.architecture-film.solid-mode .cad-phase h2{color:#eff4e9}
+.architecture-film.solid-mode .cad-phase h2 em{color:#d3e9b0}
+.architecture-film.solid-mode .cad-stepper button{color:#d2e5ce;background:#23382c;border-color:#718c78}
+.architecture-film.solid-mode .cad-stepper button[aria-pressed="true"]{background:#cbe5ae;color:#192b20;border-color:#cbe5ae}
+.architecture-film.solid-mode .cad-header{border-color:#9fbdab42}
+.architecture-film .cad-phase[aria-hidden="true"]{pointer-events:none}
+html.motion-director-ready .architecture-film .cad-phase{opacity:var(--phase-opacity,0)!important;transform:translate3d(0,var(--phase-offset,0px),0)!important}
+html.motion-director-ready .pcb-panel{opacity:var(--phase-opacity,0);transform:translate3d(0,var(--phase-offset,0px),0)}
+html.motion-director-ready .pcb-panel:first-child{opacity:var(--phase-opacity,0)}
+@media(max-width:1100px) and (min-width:761px){.pcb-board-rotator{width:min(68vw,720px)}}
+@media(max-width:760px){
+ .pcb-scroll{height:520svh;min-height:3000px}
+ .architecture-film{height:510svh;min-height:2900px}
+ .pcb-board-rotator{width:min(92vw,470px)}
+ .pcb-visual{inset:48% -5% 2% -5%;height:50%;perspective:1150px}
+ .pcb-board-shadow{filter:blur(24px)}
+ .pcb-copy{top:clamp(137px,18svh,165px)}
+ .pcb-copy-stack{min-height:204px}
+ .pcb-copy-footer{margin-top:9px}
+ .pcb-annotation.top{top:0}
+ .pcb-annotation.bottom{bottom:1%}
+ .architecture-film .cad-copy{transform:none;top:130px}
+ .architecture-film .cad-canvas{inset:43% 0 0 0;height:53%;width:100%;mask-image:none;-webkit-mask-image:none}
+ .architecture-film .exploded-sticky:after{background:linear-gradient(180deg,#ecf0e8,#ecf0e8c6 25%,transparent 60%)}
+ .architecture-film .cad-header{font-size:8px}
+}
+@media(max-width:390px){
+ .pcb-board-rotator{width:91vw}
+ .pcb-copy{top:132px}
+ .pcb-copy-stack{min-height:191px}
+ .pcb-panel h2{font-size:clamp(38px,10.3vw,49px)}
+ .pcb-visual{inset:48% -7% 2% -7%;height:50%}
+ .architecture-film .cad-copy{top:132px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pcb-scroll,.architecture-film{height:auto!important;min-height:0!important}
+ .pcb-sticky,.architecture-film .exploded-sticky{position:relative!important}
+ .pcb-layer-stack,.pcb-scanline,.cad-solid-field,.pcb-entry-wash,.pcb-paper-transition{display:none!important}
+ .pcb-board-rotator,.pcb-board-shell{opacity:1!important;transform:none!important}
+ .pcb-panel:first-child{opacity:1!important}
+ .architecture-film .cad-phase:last-child{opacity:1!important;transform:none!important}
+ .architecture-film .architecture-paths{opacity:.35!important}
+}
