@@ -1,0 +1,18 @@
+{
+  "name": "sudhanshu-studio",
+  "version": "11.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "animejs": "5.0.0"
+  },
+  "devDependencies": {
+    "@animatorkit/editor": "1.0.1",
+    "vite": "8.4.1"
+  }
+}
