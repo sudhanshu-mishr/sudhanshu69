@@ -53,7 +53,11 @@
     let light=active?.section?.hasAttribute('data-light-section')??true;
     if(active?.id==='architecture'){
       const p=window.studioStoryboard?.p||0;
-      light=p<.035||p>.957; // Editorial ivory at entry and technical paper on exit
+      light=p<.025; // Ivory entry wash, then the dark mechanical handoff
+    }
+    if(active?.id==='architecture-study'){
+      const rig=window.blueprintState;
+      light=(rig?.wire??1)>.58 && (rig?.progress??0)<.95;
     }
     if(interlude){
       const r=interlude.getBoundingClientRect();
@@ -95,6 +99,9 @@
   // itself stays pinned; respond to those same frames without another scroll loop.
   addEventListener('studio:scroll',()=>{
     if(activeSection==='architecture')setTone({id:'architecture',section:document.getElementById('architecture')});
+  },{passive:true});
+  addEventListener('blueprint:scroll',()=>{
+    if(activeSection==='architecture-study')setTone({id:'architecture-study',section:document.getElementById('architecture-study')});
   },{passive:true});
 
   /* Mobile native dialog: Focus stays inside automatically, Escape closes it,
