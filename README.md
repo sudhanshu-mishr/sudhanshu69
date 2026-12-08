@@ -1,23 +1,25 @@
-# Sudhanshu Mishra — portfolio
+# Sudhanshu Mishra — Motion Studio
 
-An independent portfolio for VLSI, AI research and creative software. Static HTML, CSS and JavaScript; no build step or runtime dependencies.
+Independent portfolio for VLSI, AI research and creative software.
 
-## Run locally
+## Local AnimatorKit editor
 
-Run `python -m http.server 8000` in this directory and open `http://localhost:8000`.
+```sh
+npm ci
+npm run dev
+```
 
-## Design and motion
+Open the local URL printed by Vite. The installed `@animatorkit/editor` plugin opens the development editor; named timelines and tracks are in `motion-studio.js`. Before editing animation code, read `node_modules/@animatorkit/editor/docs/agents.md`. The project-specific instruction is in `AGENTS.md`.
 
-- Native page scrolling with one sticky AURA assembly scene. Its components and normalized SVG paths respond to scroll progress, including reverse scrolling.
-- Independent entrance sequences for typography, speech illustrations, project artwork and off-duty objects.
-- Motion can be paused in the navigation. Device reduced-motion preferences present complete, static content.
-- Scroll work uses a single queued animation frame. Layout measurements are refreshed on size and content changes. Ambient animations pause outside the viewport.
-- Portrait and a subset of Manrope are served locally; there are no external scripts, font requests or analytics. Manrope's OFL license is in `assets/manrope-OFL.txt`.
+## Production
 
-## Content
+```sh
+npm run build
+npm run preview
+```
 
-AURA execution and verification are ongoing; pipeline, SoC integration and physical design are roadmap work. Hardware artwork illustrates the architecture concept. SARA's data preparation pipeline is distinguished from future model training. The Outsourced Mind is an unpublished research direction.
+The build copies the self-hosted Anime.js 5 runtime and the static site into `dist/`; the editor and development endpoints are not deployed. Native scrolling drives reversible circuit-board and mechanical sequences. The original populated PCB separates from the copper and substrate layers, and the mechanical assembly changes from a shaded model to drafting ink as the camera rotates. Reduced-motion preferences receive a static presentation.
 
-## Deployment
+Hardware illustrations are conceptual—not a fabricated PCB or validated mechanical CAD model. AURA, SARA.ai and research claims retain their documented development status.
 
-The Vercel project `sudhanshu69` deploys the `main` branch. Production URL: https://sudhanshu69.vercel.app/
+Production URL: https://sudhanshu69.vercel.app/

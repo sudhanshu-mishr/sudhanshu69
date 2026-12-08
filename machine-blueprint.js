@@ -29,7 +29,7 @@
       this.W=0;this.H=0;this.dpr=1;this.scale=100;
       this.yaw=-.57;this.pitch=-.39;this.adjustYaw=0;this.adjustPitch=0;
       this.pointer={down:false,x:0,y:0};
-      this.target=0;this.progress=0;this.time=0;
+      this.target=0;this.progress=0;this.time=0;this.pose={yaw:-.15,pitch:-.27,wire:0,zoom:1.14};this.baseScale=100;this.backCanvas=null;
       this.lastFrame=0;this.frame=0;this.active=false;this.dirty=true;this.lastClock=0;
       this.tone=this.isDark?dark:light;
       this.svgFallback=document.querySelector('.fallback-assembly');
@@ -80,31 +80,34 @@
     targetProgress(){
       const sc=window.blueprintState;
       if(sc){
-        const t=window.blueprintState?.assembly ?? .98;
-        this.target=clamp(t);
+        const next=clamp(sc.assembly ?? .83);
+        const pose={yaw:sc.yaw ?? -.58,pitch:sc.pitch ?? -.43,wire:clamp(sc.wire ?? 1),zoom:sc.zoom ?? 1};
+        if(Math.abs(this.target-next)>.0001 || Object.keys(pose).some(k=>Math.abs(pose[k]-this.pose[k])>.0001)){
+          this.dirty=true;this.target=next;this.pose=pose;
+        }
       }
     }
     paused(){return reduced.matches||document.documentElement.classList.contains('motion-off')||document.visibilityState!=='visible';}
     resize(){
       const r=this.canvas.getBoundingClientRect();
       if(r.width<2||r.height<2)return;
-      this.W=r.width;this.H=r.height;this.dpr=Math.min(1.65, Math.max(1.15, devicePixelRatio||1)); // Mild supersampling softens line-edge aliasing.
+      this.W=r.width;this.H=r.height;this.dpr=Math.min(this.W<500?1.35:1.55, Math.max(1, devicePixelRatio||1));
       const cw=Math.round(r.width*this.dpr),ch=Math.round(r.height*this.dpr);
       if(this.canvas.width!==cw||this.canvas.height!==ch){this.canvas.width=cw;this.canvas.height=ch;}
       this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
       const base=Math.min(this.W/(this.isDark?6.55:7.5),this.H/(this.isDark?5.9:6.9));
-      this.scale=base*(this.isDark?1.1:1.17);
+      this.baseScale=base;this.scale=base;
       this.dirty=true;this.request();
     }
     project(v){
-      const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);
+      const {cy,sy,cp,sp}=this.projection;
       const X=v.x*cy+v.z*sy;
       const Z=v.z*cy-v.x*sy;
       const Y=v.y*cp-Z*sp;
       const D=v.y*sp+Z*cp;
       const k=1/(1+D*.016);
-      return {x:this.W*(this.isDark?.54:.53)+X*this.scale*k,
-        y:this.H*(this.isDark?.53:.55)-Y*this.scale*k,z:D};
+      return {x:this.W*.53+X*this.scale*k,
+        y:this.H*.53-Y*this.scale*k,z:D};
     }
     path(points,close=false){
       const c=this.ctx;c.beginPath();
@@ -413,10 +416,18 @@
     }
     cadRender(){
       this.cadBackground();
-      const progress=this.progress,ex=ease((progress-.06)/.86);
-      this.yaw=-.51+this.adjustYaw+.11*progress;
-      this.pitch=-.43+this.adjustPitch-.07*progress;
-      const depth=ex*3.35;
+      const progress=this.progress,ex=clamp(progress);
+      this.yaw=this.pose.yaw+this.adjustYaw;
+      this.pitch=this.pose.pitch+this.adjustPitch;
+      this.projection={cy:Math.cos(this.yaw),sy:Math.sin(this.yaw),cp:Math.cos(this.pitch),sp:Math.sin(this.pitch)};
+      const depth=ex*1.62;
+      // Fit the rotating assembly, including its separated layers, to the
+      // actual canvas. The same pose is used in the solid and line-art passes.
+      const span=3.0+depth*5.35;
+      const wide=4.6+Math.abs(this.projection.sy)*span+ex*1.5;
+      const tall=4.6+Math.abs(this.projection.sp)*span+ex*.9;
+      this.scale=Math.min(this.W/wide,this.H/tall)*.89*this.pose.zoom;
+      this.time=progress*4000;
       const items=PARTS.map(x=>({...x,z:x.z+depth*x.push*.95}));
       // Long axial reference line and assembly alignment marks.
       const a=this.project(P(0,0,items[6].z-1.4)),b=this.project(P(0,0,items[0].z+1.4));
@@ -430,13 +441,17 @@
       this.turbine(items[4].z);
       this.interconnect(items[5].z);
       this.front(items[6].z);
+      if(this.isDark && ex<.47){
+        this.frontData(items[6].z-.35);
+        this.neon(items[6].z-.43,progress*.35);
+      }
       // When the assembly is pulled apart, fasteners, rods, gears and pads become legible.
       if(ex>.05){
         for(let j=0;j<6;j++){
           const a=TAU*j/6,x=1.64*Math.cos(a),y=1.64*Math.sin(a);
           this.stroke([P(x,y,items[2].z),P(x,y,items[5].z)],this.tone.fine,.85,ex*.55,0,[3,7]);
         }
-        const side=ex*2.45;
+        const side=ex*1.82;
         this.sideGear(side,ex*.95,items[2].z+.2,.7);
         this.sideGear(-side*.85,-ex*.9,items[4].z-.2,.49);
         for(let i=0;i<7;i++){
@@ -456,7 +471,7 @@
         }
         this.gear(1.6,z,42);
       }
-      if(this.W>520){
+      if(this.W>520&&!this.isDark&&ex>.22){
         const labelData=[
           {txt:'01 / RETAINING BEZEL',at:P(1.8,0,items[6].z),right:true,dy:0},
           {txt:'02 / MICRO-ROTOR',at:P(1.05,.25,items[4].z),right:true,dy:16},
@@ -478,13 +493,40 @@
         c.restore();
       }
       // A small illustrated coordinate axis in the corner.
+      if(this.isDark)return;
       c.save();c.translate(this.W*.89,this.H*.8);c.strokeStyle='#779482';
       c.lineWidth=1.2;c.fillStyle='#728979';c.font='10px monospace';
       c.beginPath();c.moveTo(0,0);c.lineTo(44,0);c.moveTo(0,0);c.lineTo(0,-44);c.moveTo(0,0);c.lineTo(-22,17);c.stroke();
       c.fillText('X',48,4);c.fillText('Y',-3,-48);c.fillText('Z',-31,25);c.restore();
     }
-    render(){if(!this.W||!this.H)return;this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
-      if(this.isDark)this.heroRender();else this.cadRender();
+    render(){
+      if(!this.W||!this.H)return;
+      const main=this.ctx,wire=clamp(this.pose.wire);
+      const pass=(ctx,darkMode)=>{
+        this.ctx=ctx;this.isDark=darkMode;this.tone=darkMode?dark:light;
+        ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+        this.cadRender();
+      };
+      // Render one geometry in two material modes. During the short crossfade
+      // only, composite both passes; no separate WebGL scene, camera or model.
+      if(wire<.012||wire>.988){
+        pass(main,wire<.5);
+      }else{
+        if(!this.backCanvas)this.backCanvas=document.createElement('canvas');
+        const back=this.backCanvas;
+        if(back.width!==this.canvas.width||back.height!==this.canvas.height){
+          back.width=this.canvas.width;back.height=this.canvas.height;
+        }
+        const buffer=back.getContext('2d',{alpha:true});
+        main.setTransform(1,0,0,1,0,0);
+        main.clearRect(0,0,this.canvas.width,this.canvas.height);
+        pass(buffer,true);
+        main.globalAlpha=1-wire;main.drawImage(back,0,0);
+        pass(buffer,false);
+        main.globalAlpha=wire;main.drawImage(back,0,0);
+        main.globalAlpha=1;main.setTransform(this.dpr,0,0,this.dpr,0,0);
+      }
+      this.ctx=main;this.isDark=false;this.tone=light;
     }
     request(){if(!this.active||this.frame)return;this.frame=requestAnimationFrame(this.boundDraw);}
     drawLoop(now=0){
@@ -494,7 +536,7 @@
       const go=this.target;
       const changed=Math.abs(this.progress-go)>.00065;
       this.progress=go;
-      const due=now-this.lastFrame>=32;
+      const due=now-this.lastFrame>=(this.W<500?32:16);
       if(due&&(this.dirty||changed)){
         this.render();this.lastFrame=now;this.dirty=false;
       }
