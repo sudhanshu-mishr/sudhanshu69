@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/tweaks/config.schema.json",
+  "scan": {
+    "roots": [
+      "motion-studio.js"
+    ],
+    "exclude": [
+      "dist",
+      "assets",
+      "node_modules"
+    ]
+  }
+}
