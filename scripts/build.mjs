@@ -7,7 +7,7 @@ const files = ['world.css','story-v6.css','blueprint-restore.css','architectural
 await Promise.all(files.map(file => cp(new URL(file,source),new URL(file,output))));
 await cp(new URL('assets/',source),new URL('assets/',output),{recursive:true});
 await cp(new URL('node_modules/animejs/dist/bundles/anime.esm.min.js',source),new URL('vendor/anime.js',output));
-await cp(new URL('node_modules/animejs/LICENSE',source),new URL('vendor/anime-LICENSE.txt',output)).catch(()=>{});
+await cp(new URL('node_modules/animejs/LICENSE.md',source),new URL('vendor/anime-LICENSE.txt',output));
 const html=await readFile(new URL('index.html',source),'utf8');
 const map='<script type="importmap">{"imports":{"animejs":"./vendor/anime.js"}}</script>';
 await writeFile(new URL('index.html',output),html.replace('<script type="module" src="motion-studio.js"></script>',map+'\n  <script type="module" src="motion-studio.js"></script>'));
