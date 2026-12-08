@@ -1,0 +1,14 @@
+import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+const output = new URL('../dist/', import.meta.url);
+const source = new URL('../', import.meta.url);
+await rm(output, { recursive: true, force: true });
+await mkdir(new URL('vendor/',output), { recursive: true });
+const files = ['world.css','story-v6.css','blueprint-restore.css','architectural-motion.css','studio-final.css','pcb-refined.css','motion-studio.css','motion-studio.js','studio-final.js','machine-blueprint.js','robots.txt','sitemap.xml'];
+await Promise.all(files.map(file => cp(new URL(file,source),new URL(file,output))));
+await cp(new URL('assets/',source),new URL('assets/',output),{recursive:true});
+await cp(new URL('node_modules/animejs/dist/bundles/anime.esm.min.js',source),new URL('vendor/anime.js',output));
+await cp(new URL('node_modules/animejs/LICENSE',source),new URL('vendor/anime-LICENSE.txt',output)).catch(()=>{});
+const html=await readFile(new URL('index.html',source),'utf8');
+const map='<script type="importmap">{"imports":{"animejs":"./vendor/anime.js"}}</script>';
+await writeFile(new URL('index.html',output),html.replace('<script type="module" src="motion-studio.js"></script>',map+'\n  <script type="module" src="motion-studio.js"></script>'));
+console.log('Static portfolio built: local Anime.js 5 runtime, no editor or dev server in dist.');
